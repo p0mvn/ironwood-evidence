@@ -1,0 +1,28 @@
+Common 25bf277f213fcea33034f4e3b5e3222c16f2cfaa
+Zakura 85c63455e23ec5aae055348d6555b834e8350027
+cargo test --locked --offline -q -p zakura --features regtest-mlkem --test acceptance -- --exact regtest_ironwood_mlkem768_to_legacy regtest_v7_transactions_across_nu8 --test-threads=1 --nocapture
+Selected node and test output
+running 2 tests
+Zcash network: Regtest
+features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
+git commit: 85c63455e23ec5aae055348d6555b834e8350027
+regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest height=102 txid=92497bc84578d63b1c920998c99880df48a7a867ea06dbbbc9612131b14f566c wire_bytes=11537 actions=2 opaque_bytes=2176
+Bob decrypted 206235000 zatoshis at action 0. EC alone and wrong keys failed.
+regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest height=103 txid=23c2cad567cb4c4a02fd50d2bee6ae419206d2f207fac9fddb3fc440a8de9a03 wire_bytes=11364 actions=2 opaque_bytes=2176
+Bob's mined nullifier matched. Carol recovered 206225000 zatoshis with native Ironwood.
+Zcash network: Regtest
+features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
+git commit: 85c63455e23ec5aae055348d6555b834e8350027
+regtest height=102 txid=92497bc84578d63b1c920998c99880df48a7a867ea06dbbbc9612131b14f566c wire_bytes=11537 actions=2 opaque_bytes=2176
+regtest height=103 txid=23c2cad567cb4c4a02fd50d2bee6ae419206d2f207fac9fddb3fc440a8de9a03 wire_bytes=11364 actions=2 opaque_bytes=2176
+Zcash network: Regtest
+features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
+git commit: 85c63455e23ec5aae055348d6555b834e8350027
+Zcash network: Regtest
+features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
+git commit: 85c63455e23ec5aae055348d6555b834e8350027
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 94 filtered out; finished in 24.76s

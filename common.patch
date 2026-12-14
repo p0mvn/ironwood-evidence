@@ -1,0 +1,1223 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index c200d6b7..5930382d 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -182,6 +182,25 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "bindgen"
++version = "0.73.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "787ef8ef523575546b106a58213d6e6b06198a05c2f757258c68a74273670cfa"
++dependencies = [
++ "bitflags 2.13.1",
++ "cexpr",
++ "clang-sys",
++ "log",
++ "prettyplease",
++ "proc-macro2",
++ "quote",
++ "regex",
++ "rustc-hash",
++ "shlex",
++ "syn 3.0.3",
++]
++
+ [[package]]
+ name = "bip0039"
+ version = "0.12.0"
+@@ -367,6 +386,15 @@ dependencies = [
+  "shlex",
+ ]
+ 
++[[package]]
++name = "cexpr"
++version = "0.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6fac387a98bb7c37292057cffc56d62ecb629900026402633ae9160df93a8766"
++dependencies = [
++ "nom",
++]
++
+ [[package]]
+ name = "cfg-if"
+ version = "1.0.4"
+@@ -451,6 +479,17 @@ dependencies = [
+  "zeroize",
+ ]
+ 
++[[package]]
++name = "clang-sys"
++version = "1.9.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "157a8ba7b480713b56f4c09fd13fc3e0a22a5dfab8097ba61cbc5feef950788a"
++dependencies = [
++ "glob",
++ "libc",
++ "libloading",
++]
++
+ [[package]]
+ name = "clap"
+ version = "4.6.6"
+@@ -561,6 +600,17 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "core-models"
++version = "0.0.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ee3344d349528f449816cfa85e558c439bdca5a6d8a738cfb21e69f0b2b1952f"
++dependencies = [
++ "hax-lib 0.3.7",
++ "pastey",
++ "rand 0.10.2",
++]
++
+ [[package]]
+ name = "core-text"
+ version = "20.1.0"
+@@ -612,6 +662,18 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "crabgrind"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e3f4bc9b199b6cfdf87ef7960ac7be99306a1ad4d6c442b1c3701cddb22ea47d"
++dependencies = [
++ "bindgen",
++ "cc",
++ "pkg-config",
++ "rustversion",
++]
++
+ [[package]]
+ name = "crc32fast"
+ version = "1.5.0"
+@@ -1243,6 +1305,12 @@ version = "0.32.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e629b9b98ef3dd8afe6ca2bd0f89306cec16d43d907889945bc5d6687f2f13c7"
+ 
++[[package]]
++name = "glob"
++version = "0.3.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b"
++
+ [[package]]
+ name = "group"
+ version = "0.14.0"
+@@ -1280,6 +1348,79 @@ version = "0.17.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+ 
++[[package]]
++name = "hax-lib"
++version = "0.3.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "01a33cb227f97ee5c419064c31d7c55a7d895f28d8019ccdadc311cc036500c4"
++dependencies = [
++ "hax-lib-macros 0.3.7",
++ "num-bigint 0.4.8",
++ "num-traits",
++]
++
++[[package]]
++name = "hax-lib"
++version = "0.4.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fb3bfcfc915e894c331662e4ac76706b777a5956535ea24535f4df30da04b1bf"
++dependencies = [
++ "hax-lib-macros 0.4.2",
++ "num-bigint 0.4.8",
++ "num-traits",
++]
++
++[[package]]
++name = "hax-lib-macros"
++version = "0.3.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "28da835a5f153e9f3d0cc1f42ee605a1cfa9093c93348193793d60a1b0908b51"
++dependencies = [
++ "hax-lib-macros-types 0.3.7",
++ "proc-macro-error2",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
++[[package]]
++name = "hax-lib-macros"
++version = "0.4.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6e9010990fcba1d1494047fa433a433be0a5df23653a9784c739f7bba270272e"
++dependencies = [
++ "hax-lib-macros-types 0.4.2",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
++[[package]]
++name = "hax-lib-macros-types"
++version = "0.3.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "eed327e9a28d6ee018a4a9ba842d4ee27e378c8a591d2beb6f42f32b24a02fcb"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "serde",
++ "serde_json",
++ "uuid",
++]
++
++[[package]]
++name = "hax-lib-macros-types"
++version = "0.4.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e053e3a5aeb92df47b07323180c5088edc488ca49883a234f6c73255c54cc520"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "serde",
++ "serde_json",
++ "uuid",
++]
++
+ [[package]]
+ name = "heapless"
+ version = "0.7.17"
+@@ -1315,6 +1456,15 @@ version = "0.3.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7ebdb29d2ea9ed0083cd8cece49bbd968021bd99b0849edb4a9a7ee0fdf6a4e0"
+ 
++[[package]]
++name = "hkdf"
++version = "0.12.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
++dependencies = [
++ "hmac 0.12.1",
++]
++
+ [[package]]
+ name = "hmac"
+ version = "0.12.1"
+@@ -1554,6 +1704,71 @@ version = "0.2.189"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
+ 
++[[package]]
++name = "libcrux-intrinsics"
++version = "0.0.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "93e52c8c9f6647d6a288272a4384d1c0163a81df32d248e9be84ac65dee8246b"
++dependencies = [
++ "core-models",
++ "hax-lib 0.4.2",
++]
++
++[[package]]
++name = "libcrux-ml-kem"
++version = "0.0.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2ed5284aca0564023fd37205b1becb103bfcd37ef6f6a220192d1b075a8e19b3"
++dependencies = [
++ "hax-lib 0.4.2",
++ "libcrux-intrinsics",
++ "libcrux-platform",
++ "libcrux-secrets",
++ "libcrux-sha3",
++ "libcrux-traits",
++]
++
++[[package]]
++name = "libcrux-platform"
++version = "0.0.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8bf8bee8c35d34867a3762d6ee7b74e8523a882855c3cfce30484e9554342206"
++dependencies = [
++ "libc",
++]
++
++[[package]]
++name = "libcrux-secrets"
++version = "0.0.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "38ae376c1514520cad255b2b199f9163c1825822df7d42efb9c835b0332af546"
++dependencies = [
++ "crabgrind",
++ "hax-lib 0.4.2",
++]
++
++[[package]]
++name = "libcrux-sha3"
++version = "0.0.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "90b0cf80f6519037036d7a6ccfb9e0e38364584f185c03ee53a09f593578fa32"
++dependencies = [
++ "hax-lib 0.4.2",
++ "libcrux-intrinsics",
++ "libcrux-platform",
++ "libcrux-traits",
++]
++
++[[package]]
++name = "libcrux-traits"
++version = "0.0.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "14512aa663bde41efb5ec4a709f768530441ec25b7159d3bb8fe4145081c6b3d"
++dependencies = [
++ "libcrux-secrets",
++ "rand 0.10.2",
++]
++
+ [[package]]
+ name = "libloading"
+ version = "0.8.9"
+@@ -1803,6 +2018,12 @@ version = "1.0.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+ 
++[[package]]
++name = "pastey"
++version = "0.2.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
++
+ [[package]]
+ name = "pathfinder_geometry"
+ version = "0.5.1"
+@@ -1964,6 +2185,16 @@ dependencies = [
+  "zerocopy",
+ ]
+ 
++[[package]]
++name = "prettyplease"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
++dependencies = [
++ "proc-macro2",
++ "syn 3.0.3",
++]
++
+ [[package]]
+ name = "proc-macro-crate"
+ version = "3.5.0"
+@@ -1973,6 +2204,28 @@ dependencies = [
+  "toml_edit",
+ ]
+ 
++[[package]]
++name = "proc-macro-error-attr2"
++version = "2.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "96de42df36bb9bba5542fe9f1a054b8cc87e172759a1868aa05c1f3acc89dfc5"
++dependencies = [
++ "proc-macro2",
++ "quote",
++]
++
++[[package]]
++name = "proc-macro-error2"
++version = "2.0.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "11ec05c52be0a07b08061f7dd003e7d7092e0472bc731b4af7bb1ef876109802"
++dependencies = [
++ "proc-macro-error-attr2",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
+ [[package]]
+ name = "proc-macro2"
+ version = "1.0.107"
+@@ -2293,6 +2546,12 @@ version = "0.1.28"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb"
+ 
++[[package]]
++name = "rustc-hash"
++version = "2.1.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
++
+ [[package]]
+ name = "rustc_version"
+ version = "0.4.1"
+@@ -2851,6 +3110,7 @@ version = "1.24.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "bf3923a6f5c4c6382e0b653c4117f48d631ea17f38ed86e2a828e6f7412f5239"
+ dependencies = [
++ "getrandom 0.4.3",
+  "js-sys",
+  "wasm-bindgen",
+ ]
+@@ -3450,12 +3710,15 @@ version = "7.0.0"
+ dependencies = [
+  "aes",
+  "blake2b_simd",
++ "chacha20poly1305",
+  "corez",
+  "criterion 0.5.1",
+  "fpe",
+  "getset",
+  "hex",
++ "hkdf",
+  "incrementalmerkletree",
++ "libcrux-ml-kem",
+  "maybe-rayon",
+  "nonempty",
+  "once_cell",
+@@ -3466,6 +3729,7 @@ dependencies = [
+  "rand_chacha 0.10.0",
+  "rayon",
+  "serde",
++ "sha2 0.10.9",
+  "shardtree",
+  "subtle",
+  "tracing",
+diff --git a/crates/orchard/Cargo.toml b/crates/orchard/Cargo.toml
+index 9c443c4c..c5461518 100644
+--- a/crates/orchard/Cargo.toml
++++ b/crates/orchard/Cargo.toml
+@@ -21,6 +21,10 @@ name = "orchard"
+ bench = false
+ 
+ [dependencies]
++libcrux-ml-kem = { version = "=0.0.12", default-features = false, features = ["mlkem768"], optional = true }
++hkdf = { version = "0.12", default-features = false, optional = true }
++sha2 = { version = "0.10", default-features = false, optional = true }
++chacha20poly1305 = { workspace = true, features = ["alloc"], optional = true }
+ sensei = { workspace = true, optional = true }
+ orchard-legacy = { workspace = true, optional = true }
+ maybe-rayon = { version = "0.1.0", default-features = false, optional = true }
+@@ -66,6 +70,7 @@ zcash_note_encryption = { workspace = true, features = ["alloc", "pre-zip-212"]
+ pprof = { version = "0.15", features = ["criterion", "flamegraph"] }
+ 
+ [features]
++regtest-mlkem = ["wallet", "dep:libcrux-ml-kem", "dep:hkdf", "dep:sha2", "dep:chacha20poly1305", "rand/thread_rng", "zeroize/alloc"]
+ backend-halo2 = ["dep:orchard-legacy"]
+ backend-sensei = ["dep:sensei"]
+ # Wallet key derivation and spending transaction construction, enabled by default.
+diff --git a/crates/orchard/src/action.rs b/crates/orchard/src/action.rs
+index f8d6a4ce..d31d89e2 100644
+--- a/crates/orchard/src/action.rs
++++ b/crates/orchard/src/action.rs
+@@ -31,6 +31,8 @@ pub struct Action<A> {
+     cmx: ExtractedNoteCommitment,
+     /// The transmitted note ciphertext.
+     encrypted_note: TransmittedNoteCiphertext,
++    #[cfg(feature = "regtest-mlkem")]
++    pub(crate) opaque: Option<alloc::boxed::Box<[u8; 1088]>>,
+     /// A commitment to the net value created or consumed by this action.
+     cv_net: ValueCommitment,
+     /// The authorization for this action.
+@@ -77,11 +79,25 @@ impl<T> Action<T> {
+             rk,
+             cmx,
+             encrypted_note,
++            #[cfg(feature = "regtest-mlkem")]
++            opaque: None,
+             cv_net,
+             authorization,
+         })
+     }
+ 
++    /// Regtest-only Ironwood delivery field, including dummy encapsulations.
++    #[cfg(feature = "regtest-mlkem")]
++    pub fn opaque(&self) -> Option<&[u8; 1088]> {
++        self.opaque.as_deref()
++    }
++
++    /// Attaches the fixed-width field read from a v7 regtest bundle.
++    #[cfg(feature = "regtest-mlkem")]
++    pub fn set_opaque(&mut self, bytes: [u8; 1088]) {
++        self.opaque = Some(alloc::boxed::Box::new(bytes));
++    }
++
+     /// Returns the nullifier of the note being spent.
+     pub fn nullifier(&self) -> &Nullifier {
+         &self.nf
+@@ -124,6 +140,8 @@ impl<T> Action<T> {
+             rk: self.rk,
+             cmx: self.cmx,
+             encrypted_note: self.encrypted_note,
++            #[cfg(feature = "regtest-mlkem")]
++            opaque: self.opaque,
+             cv_net: self.cv_net,
+             authorization: step(self.authorization),
+         }
+@@ -136,6 +154,8 @@ impl<T> Action<T> {
+             rk: self.rk,
+             cmx: self.cmx,
+             encrypted_note: self.encrypted_note,
++            #[cfg(feature = "regtest-mlkem")]
++            opaque: self.opaque,
+             cv_net: self.cv_net,
+             authorization: step(self.authorization)?,
+         })
+@@ -236,6 +256,8 @@ pub(crate) mod testing {
+                 rk,
+                 cmx,
+                 encrypted_note,
++                #[cfg(feature = "regtest-mlkem")]
++                opaque: None,
+                 cv_net,
+                 authorization: ()
+             }
+@@ -268,6 +290,8 @@ pub(crate) mod testing {
+                 rk,
+                 cmx,
+                 encrypted_note,
++                #[cfg(feature = "regtest-mlkem")]
++                opaque: None,
+                 cv_net,
+                 authorization: rsk.sign(rng, &fake_sighash),
+             }
+@@ -362,6 +386,8 @@ impl Action<()> {
+                         rk: redpallas::VerificationKey::from_decoded_affine(rk),
+                         cmx: e.cmx,
+                         encrypted_note: e.encrypted_note,
++                        #[cfg(feature = "regtest-mlkem")]
++                        opaque: None,
+                         cv_net: ValueCommitment::from_point(cv_net.into()),
+                         authorization: (),
+                     })
+diff --git a/crates/orchard/src/builder.rs b/crates/orchard/src/builder.rs
+index d0b536b8..133609f0 100644
+--- a/crates/orchard/src/builder.rs
++++ b/crates/orchard/src/builder.rs
+@@ -541,6 +541,8 @@ pub struct OutputInfo {
+     /// value, and classifies it as a dummy output it tolerates -- rather than reconstructing the
+     /// expected ciphertext and rejecting the mismatch.
+     randomized_ciphertext: bool,
++    #[cfg(feature = "regtest-mlkem")]
++    delivery: Option<crate::regtest_mlkem::Receiver>,
+ }
+ 
+ impl OutputInfo {
+@@ -559,6 +561,8 @@ impl OutputInfo {
+             memo,
+             note_version,
+             randomized_ciphertext: false,
++            #[cfg(feature = "regtest-mlkem")]
++            delivery: None,
+         }
+     }
+ 
+@@ -581,6 +585,8 @@ impl OutputInfo {
+             memo: [0u8; 512],
+             note_version,
+             randomized_ciphertext: matches!(spent_scope, Scope::External),
++            #[cfg(feature = "regtest-mlkem")]
++            delivery: None,
+         }
+     }
+ 
+@@ -753,24 +759,47 @@ impl ActionInfo {
+         let (nf_old, ak, alpha, rk) = self.spend.build(&mut rng);
+         let (note, cmx, encrypted_note) = self.output.build(&cv_net, nf_old, &mut rng);
+ 
+-        (
+-            Action::from_parts(
+-                nf_old,
+-                rk.clone(),
+-                cmx,
+-                encrypted_note,
+-                cv_net,
+-                SigningMetadata {
+-                    dummy_ask: self.spend.dummy_sk.as_ref().map(SpendAuthorizingKey::from),
+-                    ak,
+-                    alpha,
+-                    rk,
+-                },
+-            )
+-            .expect(
+-                "rk is non-identity (α was generated randomly) and epk is a \
++        #[cfg(feature = "regtest-mlkem")]
++        let (encrypted_note, opaque) = match self.output.delivery.as_ref() {
++            Some(receiver) => {
++                let (encrypted, ct) = receiver.encrypt(
++                    &note,
++                    &self.output.memo,
++                    self.output.ovk.as_ref().expect("regtest output has ovk"),
++                    &cv_net,
++                    encrypted_note,
++                );
++                (encrypted, Some(ct))
++            }
++            None => (encrypted_note, None),
++        };
++        let action = Action::from_parts(
++            nf_old,
++            rk.clone(),
++            cmx,
++            encrypted_note,
++            cv_net,
++            SigningMetadata {
++                dummy_ask: self.spend.dummy_sk.as_ref().map(SpendAuthorizingKey::from),
++                ak,
++                alpha,
++                rk,
++            },
++        )
++        .expect(
++            "rk is non-identity (α was generated randomly) and epk is a \
+                  valid non-identity point by construction",
+-            ),
++        );
++        #[cfg(feature = "regtest-mlkem")]
++        let action = if let Some(ct) = opaque {
++            let mut action = action;
++            action.set_opaque(ct);
++            action
++        } else {
++            action
++        };
++        (
++            action,
+             Circuit::from_action_context_unchecked(self.spend, note, alpha, self.rcv),
+         )
+     }
+@@ -1093,6 +1122,29 @@ impl Builder {
+         Ok(())
+     }
+ 
++    /// Whether this builder contains outputs that must use the extended v7 encoding.
++    #[cfg(feature = "regtest-mlkem")]
++    pub fn requires_regtest_delivery(&self) -> bool {
++        self.outputs.iter().any(|out| out.delivery.is_some())
++    }
++
++    /// Adds a v7 Ironwood output with a real or dummy encapsulation.
++    #[cfg(feature = "regtest-mlkem")]
++    pub fn add_regtest_output(
++        &mut self,
++        ovk: OutgoingViewingKey,
++        receiver: crate::regtest_mlkem::Receiver,
++        value: NoteValue,
++        memo: [u8; 512],
++    ) -> Result<(), OutputError> {
++        if self.bundle_version.value_pool() != ValuePool::Ironwood {
++            return Err(OutputError::OutputsDisabled);
++        }
++        self.add_output(Some(ovk), receiver.address(), value, memo)?;
++        self.outputs.last_mut().expect("just added").delivery = Some(receiver);
++        Ok(())
++    }
++
+     /// Adds a wallet-controlled change output, to an address owned by `fvk`.
+     ///
+     /// This is the only way to retain shielded value in a bundle that disables
+@@ -1227,6 +1279,10 @@ impl Builder {
+         self,
+         rng: impl Rng,
+     ) -> Result<(crate::pczt::Bundle, BundleMetadata), BuildError> {
++        #[cfg(feature = "regtest-mlkem")]
++        if self.requires_regtest_delivery() {
++            return Err(BuildError::BundleTypeNotSatisfiable);
++        }
+         // The PCZT bundle's `anchor` field is required (public API), so a deferred-anchor
+         // bundle carries the empty-tree root purely as a placeholder alongside the
+         // deferral flag; a PCZT serializer emits the anchor as absent.
+@@ -1348,6 +1404,20 @@ fn finish_unauthorized_bundle<V: TryFrom<i64>, R: Rng>(
+     let (actions, circuits): (Vec<_>, Vec<_>) =
+         pre_actions.into_iter().map(|a| a.build(&mut rng)).unzip();
+ 
++    // Padded actions have the same delivery width as the requested outputs.
++    #[cfg(feature = "regtest-mlkem")]
++    let actions = {
++        let mut actions = actions;
++        if actions.iter().any(|a| a.opaque().is_some()) {
++            for action in &mut actions {
++                if action.opaque().is_none() {
++                    action.set_opaque(crate::regtest_mlkem::dummy());
++                }
++            }
++        }
++        actions
++    };
++
+     // Verify that bsk and bvk are consistent.
+     let bvk = (actions.iter().map(|a| a.cv_net()).sum::<ValueCommitment>()
+         - ValueCommitment::derive_public(value_balance))
+diff --git a/crates/orchard/src/bundle/commitments.rs b/crates/orchard/src/bundle/commitments.rs
+index cb2d3794..a9ca8db9 100644
+--- a/crates/orchard/src/bundle/commitments.rs
++++ b/crates/orchard/src/bundle/commitments.rs
+@@ -227,7 +227,15 @@ fn hash_actions_and_flags<'a, S: 'a>(
+     let mut mh = hasher(personalizations.actions_memos);
+     let mut nh = hasher(personalizations.actions_noncompact);
+ 
++    #[cfg(feature = "regtest-mlkem")]
++    let mut delivery = alloc::vec::Vec::new();
+     for action in actions {
++        #[cfg(feature = "regtest-mlkem")]
++        if matches!(format, BundleCommitmentFormat::IronwoodV7) {
++            if let Some(bytes) = action.opaque() {
++                delivery.push(bytes);
++            }
++        }
+         ch.update(&action.nullifier().to_bytes());
+         ch.update(&action.cmx().to_bytes());
+         ch.update(&action.encrypted_note().epk_bytes);
+@@ -244,7 +252,17 @@ fn hash_actions_and_flags<'a, S: 'a>(
+     h.update(ch.finalize().as_bytes());
+     h.update(mh.finalize().as_bytes());
+     h.update(nh.finalize().as_bytes());
++    #[cfg(feature = "regtest-mlkem")]
++    let flag_byte = if delivery.is_empty() {
++        flag_byte
++    } else {
++        flag_byte | 0x80
++    };
+     h.update(&[flag_byte]);
++    #[cfg(feature = "regtest-mlkem")]
++    for bytes in delivery {
++        h.update(bytes);
++    }
+     h
+ }
+ 
+diff --git a/crates/orchard/src/lib.rs b/crates/orchard/src/lib.rs
+index 770540a4..1bc29242 100644
+--- a/crates/orchard/src/lib.rs
++++ b/crates/orchard/src/lib.rs
+@@ -87,6 +87,8 @@ mod once;
+ #[cfg(feature = "wallet")]
+ pub mod pczt;
+ pub mod primitives;
++#[cfg(feature = "regtest-mlkem")]
++pub mod regtest_mlkem;
+ #[cfg(test)]
+ mod rng_compat;
+ #[cfg_attr(feature = "backend-halo2", path = "backend/halo2/spec.rs")]
+diff --git a/crates/orchard/src/regtest_mlkem.rs b/crates/orchard/src/regtest_mlkem.rs
+new file mode 100644
+index 00000000..2157376c
+--- /dev/null
++++ b/crates/orchard/src/regtest_mlkem.rs
+@@ -0,0 +1,282 @@
++//! Experimental Ironwood v7 delivery on regtest only. This combination and
++//! receiver encoding are not a protocol standard. No production key storage.
++use crate::{
++    Action, Address, Note,
++    keys::{OutgoingViewingKey, PreparedIncomingViewingKey},
++    note::TransmittedNoteCiphertext,
++    note_encryption::IronwoodDomain as D,
++    value::ValueCommitment,
++};
++use alloc::{boxed::Box, vec::Vec};
++use chacha20poly1305::{ChaCha20Poly1305, KeyInit, Nonce, aead::Aead};
++use hkdf::Hkdf;
++use libcrux_ml_kem::{ENCAPS_SEED_SIZE, KEY_GENERATION_SEED_SIZE, mlkem768 as kem};
++use sha2::{Digest, Sha256};
++use zcash_note_encryption::{Domain, EphemeralKeyBytes, NotePlaintextBytes, OutPlaintextBytes};
++use zeroize::{Zeroize, Zeroizing};
++
++const CT: usize = 1088;
++const SUITE: &str = "ML-KEM-768";
++type Secret = Zeroizing<[u8; 32]>;
++type Received = (Note, Address, [u8; 512]);
++
++fn coins<const N: usize>() -> Zeroizing<[u8; N]> {
++    let mut buf = Zeroizing::new([0; N]);
++    rand::fill(buf.as_mut_slice());
++    buf
++}
++
++/// A separate incoming key. This experiment uses fresh, disposable accounts.
++pub struct IncomingKey {
++    private: kem::MlKem768PrivateKey,
++    public: kem::MlKem768PublicKey,
++}
++impl core::fmt::Debug for IncomingKey {
++    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
++        f.write_str("IncomingKey(..)")
++    }
++}
++impl Drop for IncomingKey {
++    fn drop(&mut self) {
++        self.private[0..].zeroize();
++    }
++}
++impl IncomingKey {
++    /// Draws independent ML-KEM key generation randomness.
++    pub fn generate() -> Self {
++        let (private, public) =
++            kem::generate_key_pair(*coins::<KEY_GENERATION_SEED_SIZE>()).into_parts();
++        Self { private, public }
++    }
++
++    /// Experimental raw receiver. Its type must be authenticated by the caller.
++    pub fn receiver(&self, address: Address) -> Vec<u8> {
++        let mut raw = address.to_raw_address_bytes().to_vec();
++        raw.extend_from_slice(self.public.as_slice());
++        raw
++    }
++
++    /// Try the hybrid path only. Legacy receivers use stock Ironwood trial decryption.
++    pub fn decrypt<T>(
++        &self,
++        ivk: &PreparedIncomingViewingKey,
++        action: &Action<T>,
++    ) -> Option<Received> {
++        let enc = action.encrypted_note();
++        let epk = EphemeralKeyBytes(enc.epk_bytes);
++        let ec = D::kdf(D::ka_agree_dec(ivk, &D::prepare_epk(D::epk(&epk)?)), &epk);
++        let ct = action.opaque()?;
++        let ciphertext = kem::MlKem768Ciphertext::try_from(ct.as_slice()).ok()?;
++        let ss = Zeroizing::new(kem::decapsulate(&self.private, &ciphertext));
++        let key = hybrid_key(
++            ec.as_bytes(),
++            &ss,
++            &Sha256::digest(self.public.as_slice()).into(),
++            &epk,
++            &action.cmx().to_bytes(),
++            ct,
++        );
++        let plain = plaintext(&key, enc)?;
++        let domain = D::for_action(action);
++        let (note, addr) = domain.parse_note_plaintext_without_memo_ivk(ivk, &plain.0)?;
++        validate(action, note, addr, domain.extract_memo(&plain))
++    }
++}
++
++/// A validated destination. Malformed hybrid receivers cannot fall back to EC.
++#[derive(Debug)]
++pub struct Receiver {
++    address: Address,
++    ek: Option<Box<[u8; 1184]>>,
++}
++impl Receiver {
++    /// Parses the full EC address and canonical ML-KEM public key.
++    pub fn hybrid(raw: &[u8]) -> Option<Self> {
++        let (addr, ek) = raw.split_at_checked(43)?;
++        let address = Option::from(Address::from_raw_address_bytes(addr.try_into().ok()?))?;
++        let public = kem::MlKem768PublicKey::try_from(ek).ok()?;
++        kem::validate_public_key(&public).then(|| Self {
++            address,
++            ek: Some(Box::new(*public.as_slice())),
++        })
++    }
++    /// Explicitly selects native encryption with a dummy field.
++    pub fn legacy(address: Address) -> Self {
++        Self { address, ek: None }
++    }
++    pub(crate) fn address(&self) -> Address {
++        self.address
++    }
++    pub(crate) fn encrypt(
++        &self,
++        note: &Note,
++        memo: &[u8; 512],
++        ovk: &OutgoingViewingKey,
++        cv: &ValueCommitment,
++        native: TransmittedNoteCiphertext,
++    ) -> (TransmittedNoteCiphertext, [u8; CT]) {
++        let Some(ek) = self.ek.as_deref() else {
++            return (native, dummy());
++        };
++        let public = kem::MlKem768PublicKey::try_from(ek.as_slice()).expect("validated receiver");
++        let (ciphertext, ss) = kem::encapsulate(&public, *coins::<ENCAPS_SEED_SIZE>());
++        let ss = Zeroizing::new(ss);
++        let ct = ciphertext.as_slice();
++        let epk = EphemeralKeyBytes(native.epk_bytes);
++        let esk = D::derive_esk(note).expect("Ironwood derives esk from the note");
++        let ec = D::kdf(D::ka_agree_enc(&esk, &D::get_pk_d(note)), &epk);
++        let cmx = D::cmstar(note).to_bytes();
++        let key = hybrid_key(
++            ec.as_bytes(),
++            &ss,
++            &Sha256::digest(ek).into(),
++            &epk,
++            &cmx,
++            ct,
++        );
++        let out_key = outgoing_key(ovk, cv, &cmx, &epk, ct);
++        // Keep the outgoing field at 80 bytes. The OVK holder can recover the
++        // note key without learning the recipient's ML-KEM private key.
++        let mut out = Zeroizing::new([0; 64]);
++        out[..32].copy_from_slice(&self.address.to_raw_address_bytes()[11..]);
++        out[32..].copy_from_slice(&*key);
++        (
++            TransmittedNoteCiphertext {
++                epk_bytes: epk.0,
++                enc_ciphertext: seal(&key, &D::note_plaintext_bytes(note, memo).0),
++                out_ciphertext: seal(&out_key, &*out),
++            },
++            *ct,
++        )
++    }
++}
++
++pub(crate) fn dummy() -> [u8; CT] {
++    let key = IncomingKey::generate();
++    let (ct, ss) = kem::encapsulate(&key.public, *coins::<ENCAPS_SEED_SIZE>());
++    drop(Zeroizing::new(ss));
++    *ct.as_slice()
++}
++
++fn plaintext(key: &[u8; 32], enc: &TransmittedNoteCiphertext) -> Option<NotePlaintextBytes> {
++    let plain = open(key, &enc.enc_ciphertext)?;
++    Some(NotePlaintextBytes(plain.as_slice().try_into().ok()?))
++}
++
++fn validate<T>(action: &Action<T>, note: Note, addr: Address, memo: [u8; 512]) -> Option<Received> {
++    let epk = D::ka_derive_public(&note, &D::derive_esk(&note)?);
++    (D::cmstar(&note) == *action.cmx() && D::epk_bytes(&epk).0 == action.encrypted_note().epk_bytes)
++        .then_some((note, addr, memo))
++}
++
++/// Recover a hybrid output with the sender's outgoing viewing key.
++pub fn recover<T>(ovk: &OutgoingViewingKey, action: &Action<T>) -> Option<Received> {
++    let enc = action.encrypted_note();
++    let key = outgoing_key(
++        ovk,
++        action.cv_net(),
++        &action.cmx().to_bytes(),
++        &EphemeralKeyBytes(enc.epk_bytes),
++        action.opaque()?,
++    );
++    let out = open(&*key, &enc.out_ciphertext)?;
++    let pk = D::extract_pk_d(&OutPlaintextBytes(out.as_slice().try_into().ok()?))?;
++    let plain = plaintext(out[32..].try_into().ok()?, enc)?;
++    let domain = D::for_action(action);
++    let (note, addr) = domain.parse_note_plaintext_without_memo_ovk(&pk, &plain)?;
++    validate(action, note, addr, domain.extract_memo(&plain))
++}
++
++fn expand(label: &[u8], ikm: &[u8], context: &[&[u8]]) -> Secret {
++    let mut key = Zeroizing::new([0; 32]);
++    Hkdf::<Sha256>::new(Some(label), ikm)
++        .expand_multi_info(context, &mut *key)
++        .expect("32-byte HKDF output");
++    key
++}
++
++fn hybrid_key(
++    ec: &[u8],
++    ss: &Secret,
++    ek_hash: &[u8; 32],
++    epk: &EphemeralKeyBytes,
++    cmx: &[u8; 32],
++    ct: &[u8; CT],
++) -> Secret {
++    let mut ikm = Zeroizing::new([0; 64]);
++    ikm[..32].copy_from_slice(ec);
++    ikm[32..].copy_from_slice(&**ss);
++    expand(
++        b"IW-PoC-v1/note",
++        &*ikm,
++        &[SUITE.as_bytes(), ek_hash, &epk.0, cmx, ct],
++    )
++}
++
++fn outgoing_key(
++    ovk: &OutgoingViewingKey,
++    cv: &ValueCommitment,
++    cmx: &[u8; 32],
++    epk: &EphemeralKeyBytes,
++    ct: &[u8; CT],
++) -> Secret {
++    let ock = D::derive_ock(ovk, cv, cmx, epk);
++    expand(b"IW-PoC-v1/out", &ock.0, &[SUITE.as_bytes(), ct])
++}
++
++// Like native note encryption, every key encrypts one message with nonce zero.
++fn seal<const N: usize>(key: &Secret, plaintext: &[u8]) -> [u8; N] {
++    ChaCha20Poly1305::new((&**key).into())
++        .encrypt(&Nonce::default(), plaintext)
++        .expect("fixed plaintext length")
++        .try_into()
++        .expect("fixed ciphertext length")
++}
++
++fn open(key: &[u8], ct: &[u8]) -> Option<Zeroizing<Vec<u8>>> {
++    ChaCha20Poly1305::new_from_slice(key)
++        .ok()?
++        .decrypt(&Nonce::default(), ct)
++        .ok()
++        .map(Zeroizing::new)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::keys::{Diversifier, FullViewingKey, Scope, SpendingKey};
++
++    #[test]
++    fn hybrid_receiver_rejects_truncation_and_noncanonical_coefficients() {
++        let sk = SpendingKey::random(&mut rand::rng());
++        let addr =
++            FullViewingKey::from(&sk).address(Diversifier::from_bytes([0; 11]), Scope::External);
++        let mut raw = IncomingKey::generate().receiver(addr);
++        assert_eq!(raw.len(), 1227);
++        assert_eq!(Receiver::hybrid(&raw).unwrap().address(), addr);
++        for n in [0, 42, 43, 1226] {
++            assert!(Receiver::hybrid(&raw[..n]).is_none());
++        }
++        raw[43..46].fill(0xff);
++        assert!(Receiver::hybrid(&raw).is_none());
++    }
++
++    #[test]
++    fn hybrid_combiner_matches_independent_hmac_sha256_vector() {
++        // Synthetic incrementing inputs. The expected value was generated with
++        // Python hmac.digest using RFC 5869's single-block expansion.
++        let seq = |start: u8| core::array::from_fn::<_, 32, _>(|i| start + i as u8);
++        let key = hybrid_key(
++            &seq(0),
++            &Zeroizing::new(seq(32)),
++            &seq(64),
++            &EphemeralKeyBytes(seq(96)),
++            &seq(128),
++            &[42; CT],
++        );
++        assert_eq!(
++            hex::encode(*key),
++            "6122dee1afcecc44366f9fe191e2674fc8f16a0749cdb734c8ad6438c5a3d85a"
++        );
++    }
++}
+diff --git a/crates/zcash_primitives/Cargo.toml b/crates/zcash_primitives/Cargo.toml
+index 6ebc9d21..f30db00c 100644
+--- a/crates/zcash_primitives/Cargo.toml
++++ b/crates/zcash_primitives/Cargo.toml
+@@ -59,6 +59,7 @@ zip32 = { version = "0.2", default-features = false }
+ pprof = { version = "0.15", features = ["criterion", "flamegraph"] }
+ 
+ [features]
++regtest-mlkem = ["wallet", "orchard/regtest-mlkem"]
+ backend-halo2 = ["orchard/backend-halo2"]
+ backend-sensei = ["orchard/backend-sensei"]
+ # Wallet key derivation and spending transaction construction.
+diff --git a/crates/zcash_primitives/src/transaction/builder.rs b/crates/zcash_primitives/src/transaction/builder.rs
+index 837e28c9..c5c66b8d 100644
+--- a/crates/zcash_primitives/src/transaction/builder.rs
++++ b/crates/zcash_primitives/src/transaction/builder.rs
+@@ -1344,6 +1344,19 @@ impl<P, U> Builder<P, U> {
+                 bundle_version_for_branch(self.consensus_branch_id, orchard::ValuePool::Ironwood)
+                     .is_some();
+             let ironwood_available = version.has_ironwood() && ironwood_branch;
++            #[cfg(feature = "regtest-mlkem")]
++            if version != TxVersion::V7
++                && self
++                    .ironwood_builder
++                    .as_ref()
++                    .is_some_and(|b| b.requires_regtest_delivery())
++            {
++                return Err(Error::TargetIncompatible(
++                    self.consensus_branch_id,
++                    version,
++                    None,
++                ));
++            }
+             if !ironwood_available
+                 && orchard_action_count(self.ironwood_builder.as_ref())
+                     .map_err(|e| Error::Fee(FeeError::Bundle(e)))?
+@@ -1661,6 +1674,33 @@ impl<P: consensus::Parameters, U> Builder<P, U> {
+             .map_err(Error::IronwoodRecipient)
+     }
+ 
++    /// Selects experimental Ironwood delivery for a non-coinbase v7 regtest payment.
++    #[cfg(feature = "regtest-mlkem")]
++    pub fn add_regtest_ironwood_output<FE>(
++        &mut self,
++        ovk: orchard::keys::OutgoingViewingKey,
++        receiver: orchard::regtest_mlkem::Receiver,
++        value: Zatoshis,
++        memo: MemoBytes,
++    ) -> Result<(), Error<FE>> {
++        if self.params.network_type() != consensus::NetworkType::Regtest
++            || self.proposed_version != Some(TxVersion::V7)
++            || self.build_config.is_coinbase()
++        {
++            return Err(Error::IronwoodBuilderNotAvailable);
++        }
++        self.ironwood_builder
++            .as_mut()
++            .ok_or(Error::IronwoodBuilderNotAvailable)?
++            .add_regtest_output(
++                ovk,
++                receiver,
++                orchard::value::NoteValue::from_raw(value.into()),
++                memo.into_bytes(),
++            )
++            .map_err(Error::IronwoodRecipient)
++    }
++
+     /// Adds a Sapling note to be spent in this transaction.
+     ///
+     /// Returns an error if the given Merkle path does not have the same anchor as the
+diff --git a/crates/zcash_primitives/src/transaction/components/orchard.rs b/crates/zcash_primitives/src/transaction/components/orchard.rs
+index 8ec4f27c..d1982c39 100644
+--- a/crates/zcash_primitives/src/transaction/components/orchard.rs
++++ b/crates/zcash_primitives/src/transaction/components/orchard.rs
+@@ -178,7 +178,7 @@ pub(crate) struct V7Auth {
+ 
+ impl V7Effects {
+     /// Reads the effecting data, which must have at least one Action.
+-    pub(crate) fn read<R: Read>(mut reader: R) -> io::Result<Self> {
++    pub(crate) fn read<R: Read>(mut reader: R, ironwood: bool) -> io::Result<Self> {
+         let actions =
+             NonEmpty::from_vec(read_actions_without_auth(&mut reader)?).ok_or_else(|| {
+                 io::Error::new(
+@@ -188,6 +188,23 @@ impl V7Effects {
+             })?;
+         let mut flag_byte = [0; 1];
+         reader.read_exact(&mut flag_byte)?;
++        #[cfg(feature = "regtest-mlkem")]
++        let mut actions = actions;
++        if flag_byte[0] & 0x80 != 0 {
++            if !ironwood || !cfg!(feature = "regtest-mlkem") {
++                return Err(io::Error::new(
++                    io::ErrorKind::InvalidData,
++                    "unsupported delivery flag",
++                ));
++            }
++            #[cfg(feature = "regtest-mlkem")]
++            for action in actions.iter_mut() {
++                let mut bytes = [0u8; 1088];
++                reader.read_exact(&mut bytes)?;
++                action.set_opaque(bytes);
++            }
++            flag_byte[0] &= !0x80;
++        }
+         Ok(Self {
+             actions,
+             flag_byte: flag_byte[0],
+@@ -285,6 +302,22 @@ pub(crate) fn write_v7_effects<W: Write>(
+     Vector::write_nonempty(&mut writer, bundle.actions(), |w, a| {
+         write_action_without_auth(w, a)
+     })?;
++    #[cfg(feature = "regtest-mlkem")]
++    if bundle.actions().iter().any(|a| a.opaque().is_some()) {
++        if bundle.bundle_version().value_pool() != ValuePool::Ironwood {
++            return Err(io::Error::new(
++                io::ErrorKind::InvalidData,
++                "delivery requires Ironwood",
++            ));
++        }
++        writer.write_all(&[bundle.flag_byte() | 0x80])?;
++        for a in bundle.actions() {
++            writer.write_all(a.opaque().ok_or_else(|| {
++                io::Error::new(io::ErrorKind::InvalidData, "missing delivery field")
++            })?)?;
++        }
++        return Ok(());
++    }
+     writer.write_all(&[bundle.flag_byte()])
+ }
+ 
+@@ -511,6 +544,13 @@ fn write_bundle<W: Write>(
+     mut writer: W,
+ ) -> io::Result<()> {
+     if let Some(bundle) = &bundle {
++        #[cfg(feature = "regtest-mlkem")]
++        if bundle.actions().iter().any(|a| a.opaque().is_some()) {
++            return Err(io::Error::new(
++                io::ErrorKind::InvalidData,
++                "older encodings cannot carry Ironwood delivery",
++            ));
++        }
+         Vector::write_nonempty(&mut writer, bundle.actions(), |w, a| {
+             write_action_without_auth(w, a)
+         })?;
+diff --git a/crates/zcash_primitives/src/transaction/v7/bundle_digests.rs b/crates/zcash_primitives/src/transaction/v7/bundle_digests.rs
+index 79dedc7c..e8964790 100644
+--- a/crates/zcash_primitives/src/transaction/v7/bundle_digests.rs
++++ b/crates/zcash_primitives/src/transaction/v7/bundle_digests.rs
+@@ -109,7 +109,7 @@ fn orchard_effects(
+     effect: &BundleData,
+ ) -> Result<orchard_serialization::V7Effects, InvalidPayload> {
+     decode(effect, MapKind::EffectBundles, |r| {
+-        orchard_serialization::V7Effects::read(r)
++        orchard_serialization::V7Effects::read(r, effect.bundle == BundleId::IRONWOOD)
+     })
+ }
+ 
+diff --git a/crates/zcash_primitives/src/transaction/v7/tests/builder.rs b/crates/zcash_primitives/src/transaction/v7/tests/builder.rs
+index e69c0e9c..4c196858 100644
+--- a/crates/zcash_primitives/src/transaction/v7/tests/builder.rs
++++ b/crates/zcash_primitives/src/transaction/v7/tests/builder.rs
+@@ -2492,3 +2492,47 @@ mod pq_pczt;
+ /// v7 PCZTs with Sapling, Orchard and Ironwood bundles beside the post-quantum parts.
+ #[cfg(all(feature = "transparent-inputs", feature = "std"))]
+ mod shielded_pczt;
++
++#[cfg(feature = "regtest-mlkem")]
++#[test]
++fn regtest_delivery_cannot_be_downgraded_or_selected_on_a_public_network() {
++    use orchard::{
++        keys::{Diversifier, FullViewingKey, Scope, SpendingKey},
++        regtest_mlkem::{IncomingKey, Receiver},
++    };
++    use zcash_protocol::{consensus::TEST_NETWORK, memo::MemoBytes};
++    let sk: SpendingKey = loop {
++        if let Some(sk) = Option::from(SpendingKey::from_bytes(rand::random())) {
++            break sk;
++        }
++    };
++    let fvk = FullViewingKey::from(&sk);
++    let addr = fvk.address(Diversifier::from_bytes([0; 11]), Scope::External);
++    let raw = IncomingKey::generate().receiver(addr);
++    let receiver = || Receiver::hybrid(&raw).unwrap();
++    let ovk = fvk.to_ovk(Scope::External);
++    let config = || standard(Some(orchard::Anchor::empty_tree()));
++    let mut local = Builder::new(network(), NU8.into(), config());
++    local.propose_version::<Infallible>(TxVersion::V7).unwrap();
++    local
++        .add_regtest_ironwood_output::<Infallible>(
++            ovk.clone(),
++            receiver(),
++            Zatoshis::const_from_u64(1),
++            MemoBytes::empty(),
++        )
++        .unwrap();
++    assert!(local.propose_version::<Infallible>(TxVersion::V6).is_err());
++
++    let mut public = Builder::new(TEST_NETWORK, BlockHeight::from_u32(10_000_000), config());
++    public.propose_version::<Infallible>(TxVersion::V7).unwrap();
++    assert!(matches!(
++        public.add_regtest_ironwood_output::<Infallible>(
++            ovk,
++            receiver(),
++            Zatoshis::const_from_u64(1),
++            MemoBytes::empty()
++        ),
++        Err(Error::IronwoodBuilderNotAvailable)
++    ));
++}
+diff --git a/crates/zcash_primitives/src/transaction/v7/transaction.rs b/crates/zcash_primitives/src/transaction/v7/transaction.rs
+index 1da0cffe..1660ba52 100644
+--- a/crates/zcash_primitives/src/transaction/v7/transaction.rs
++++ b/crates/zcash_primitives/src/transaction/v7/transaction.rs
+@@ -206,7 +206,9 @@ fn orchard_protocol_bundle(
+                 orchard_pool(bundle_type),
+             )
+             .ok_or_else(|| invalid("the Orchard-protocol pool is not active in this branch"))?;
+-            let effects = effect.decode(|r| orchard_serialization::V7Effects::read(r))?;
++            let effects = effect.decode(|r| {
++                orchard_serialization::V7Effects::read(r, effect.bundle == BundleId::IRONWOOD)
++            })?;
+             let auth = auth.decode(|r| effects.read_auth(r))?;
+             effects.into_bundle(auth, value_balance, bundle_version)
+         },
+diff --git a/docs/changelog/unreleased/916.md b/docs/changelog/unreleased/916.md
+new file mode 100644
+index 00000000..a90f168f
+--- /dev/null
++++ b/docs/changelog/unreleased/916.md
+@@ -0,0 +1,3 @@
++<!-- changelog: none -->
++
++This private regtest experiment is excluded from released wallet builds.

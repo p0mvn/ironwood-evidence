@@ -1,0 +1,1219 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 167bd0436c..4ae4b9acdf 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -133,7 +133,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "0271a2fe2a6f05231419e878b5f50152a5a6dbcc60c18855d924892ecc85a33a"
+ dependencies = [
+  "bs58",
+- "hmac",
++ "hmac 0.13.0",
+  "ripemd 0.2.0",
+  "secp256k1",
+  "sha2 0.11.2",
+@@ -1121,6 +1121,24 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "hkdf"
++version = "0.12.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
++dependencies = [
++ "hmac 0.12.1",
++]
++
++[[package]]
++name = "hmac"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
++dependencies = [
++ "digest 0.10.7",
++]
++
+ [[package]]
+ name = "hmac"
+ version = "0.13.0"
+@@ -3168,8 +3186,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-address"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "694c7de06ac5880587f79929af34afb42dd587d81a00f053d6db9c7013f50cd7"
+ dependencies = [
+  "bech32",
+  "blake2b_simd",
+@@ -3187,8 +3203,6 @@ checksum = "d0b594b1c3d24f05db38b45b8631aab1837e20f0eb186e8f6a71f1bdfd1cb131"
+ [[package]]
+ name = "zakura-bellman"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4b27a687a7875205a41b37f29151fea743b764d0a7ebb0ee9e53c3bbbddd95da"
+ dependencies = [
+  "blake2s_simd",
+  "ff",
+@@ -3202,8 +3216,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-bento"
+ version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "feb6bc45a1c5ec17d7721ddefec96edfbc0f15620e9aea845b482b3b67f61c97"
+ dependencies = [
+  "zakura-bento-core",
+  "zakura-bento-macros",
+@@ -3212,14 +3224,10 @@ dependencies = [
+ [[package]]
+ name = "zakura-bento-core"
+ version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "22674d025e6df7ef104c85d725b9f6ba492743dc26bc2b826fdb03afddc87e4e"
+ 
+ [[package]]
+ name = "zakura-bento-macros"
+ version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ec31cdcdd72866e1aed6ff8a5d38fdb56e5038cdf86f44b0f45cf84ef4bf224"
+ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
+@@ -3231,8 +3239,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-bls12-381"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0f4a65f1c07d0e23db12d79b17965f63c2c65915ce3ce605bdc643bbc900b1fe"
+ dependencies = [
+  "ff",
+  "group",
+@@ -3350,8 +3356,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-equihash"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "49f7c4fd86bda9b267a7a8d5e18a294cd0fe71246b565de79af11605c76f5b1a"
+ dependencies = [
+  "blake2b_simd",
+  "corez",
+@@ -3361,8 +3365,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-halo2-gadgets"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3a304682d1c914ad16e1c0a9b2ed93bedac91e7965d3ecbaef81213ef97a9be9"
+ dependencies = [
+  "arrayvec",
+  "ff",
+@@ -3376,8 +3378,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-halo2-poseidon"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "58215a43c2f6456813cb7fb89f2d1888c8b09c2f8ca17bf14e07f5a5d6cae07d"
+ dependencies = [
+  "ff",
+  "group",
+@@ -3387,8 +3387,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-halo2-proofs"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2ac12435c289bb995aab5e2793760bb68d19fae5ad2a087d727e8c2efcec2ceb"
+ dependencies = [
+  "blake2b_simd",
+  "ff",
+@@ -3430,8 +3428,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-jubjub"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b0fc891f812646e0d3f29e178020ecd89c6ce636c15dd6e0ad8430de55dd8e7e"
+ dependencies = [
+  "ff",
+  "group",
+@@ -3554,8 +3550,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-note-encryption"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b631b7cd9a5f6c603cd663d68d7caa770d7b972444c5cd6562154376cd3b1619"
+ dependencies = [
+  "chacha20",
+  "chacha20poly1305",
+@@ -3567,19 +3561,21 @@ dependencies = [
+ [[package]]
+ name = "zakura-orchard"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "36c8dde0d295bbd009f91451b67e13e6f7d606fb5cf288bfcd9a88b4a565fa4c"
+ dependencies = [
+  "blake2b_simd",
++ "chacha20poly1305",
+  "corez",
+  "getset",
+  "hex",
++ "hkdf",
+  "incrementalmerkletree",
++ "libcrux-ml-kem",
+  "maybe-rayon",
+  "nonempty",
+  "once_cell",
+  "rand 0.10.2",
+  "serde",
++ "sha2 0.10.9",
+  "subtle",
+  "tracing",
+  "zakura-note-encryption",
+@@ -3593,8 +3589,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-orchard-legacy"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e07e8323f9afb3896b52c2ff42cef02d58753e9ef1d13d72849e481aeecf36d1"
+ dependencies = [
+  "ff",
+  "group",
+@@ -3609,8 +3603,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-pairing"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "122c193bb2c81f074bc479e1d0240baae942d1a8b0c4a57cdbc8e3c52639ae71"
+ dependencies = [
+  "group",
+ ]
+@@ -3618,8 +3610,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-pasta-curves"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4b5076ce4ee40bdec2a4dacd1cf0e705a311d2d00e1c7f814fc87db8691c35fb"
+ dependencies = [
+  "blake2b_simd",
+  "cc",
+@@ -3635,8 +3625,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-primitives"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9212eef31beb0445da8b39e9a29a2c1c30529ab624ffd105780300c7ddbe008a"
+ dependencies = [
+  "blake2b_simd",
+  "corez",
+@@ -3661,8 +3649,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-protocol"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b43aca710644af979828ac65cd13c647e6c1ebe99714d868b238f5acf8adcbdb"
+ dependencies = [
+  "corez",
+  "hex",
+@@ -3703,8 +3689,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-reddsa"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "eaec940e59f4e25656ea7aea3a00f4bf3c6053390ec451cd606f61f52aa9ccbc"
+ dependencies = [
+  "blake2b_simd",
+  "group",
+@@ -3720,8 +3704,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-redjubjub"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "34001a88d1ad5cc2a2748bbdffcf101a80ae13885e379c31255e665798da2dfe"
+ dependencies = [
+  "rand_core 0.10.1",
+  "serde",
+@@ -3818,8 +3800,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-sapling-crypto"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "163ca4717adbc8e2ed82f85f9aa9b1311be31c2006397b47fe94d8e8047673fc"
+ dependencies = [
+  "blake2b_simd",
+  "blake2s_simd",
+@@ -3875,8 +3855,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-sensei"
+ version = "0.2.0-rc.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7dc04fd2b2e1395aa54cb40f5aed44f86027922c9a5025289599304e7bd5f847"
+ dependencies = [
+  "blake2b_simd",
+  "once_cell",
+@@ -3893,8 +3871,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-sensei-artifacts"
+ version = "0.3.0-rc.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6dd1699e55a2393baf1ba32b678eabc4a0f827f3d627e5600f055fa9517ec45a"
+ dependencies = [
+  "zakura-bento",
+  "zakura-sensei-shared",
+@@ -3904,8 +3880,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-sensei-macros"
+ version = "0.1.2-rc.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "28b51b4e58d20b3af447ad9b900d44f30d01ce8b1acef7f1476ce8fc0acb4409"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -3916,8 +3890,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-sensei-shared"
+ version = "0.3.0-rc.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2468f198b385606ac06921c5848bda786f7ce18cda865fd03677616bc017c4b3"
+ dependencies = [
+  "zakura-bento",
+  "zakura-udon",
+@@ -3953,8 +3925,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-sinsemilla"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cd69e5dc00fb80b2e3ed94fd1168c9439f165d218887d223e1a3c457fafc294e"
+ dependencies = [
+  "group",
+  "once_cell",
+@@ -4044,8 +4014,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-transparent"
+ version = "7.0.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7c35b51eeab4abb0d2ee50dcd36e29517b0a7b6e4b591ad1078dcd16a6b08ee1"
+ dependencies = [
+  "bip32",
+  "blake2b_simd",
+@@ -4069,8 +4037,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-udon"
+ version = "0.4.0-rc.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "93f6aec235f754e06e8687f3e33922b1779ac47df682ced68a76f6251f95ec6b"
+ dependencies = [
+  "cc",
+  "zakura-bento",
+@@ -4104,8 +4070,6 @@ dependencies = [
+ [[package]]
+ name = "zakura-zcash-script"
+ version = "0.0.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "00f8721fe955a445f2464c1ef703a52c48d811191e9e924f6397216747e9e408"
+ dependencies = [
+  "bip32",
+  "bitflags",
+diff --git a/Cargo.toml b/Cargo.toml
+index 32abf0bd3a..cd2ea5a0fb 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -494,3 +494,35 @@ unwrap_in_result = "warn"
+ 
+ # TODOs: fix this lint eventually
+ result_large_err = "allow"
++
++# Local regtest fork of the same Common release. Keep shared Rust types unified.
++[patch.crates-io]
++zakura-address = { path = "../common/crates/zcash_address" }
++zakura-bellman = { path = "../common/crates/bellman" }
++zakura-bento = { path = "../common/crates/bento" }
++zakura-bento-core = { path = "../common/crates/bento-core" }
++zakura-bento-macros = { path = "../common/crates/bento-macros" }
++zakura-bls12-381 = { path = "../common/crates/bls12_381" }
++zakura-equihash = { path = "../common/crates/equihash" }
++zakura-halo2-gadgets = { path = "../common/crates/halo2_gadgets" }
++zakura-halo2-poseidon = { path = "../common/crates/halo2_poseidon" }
++zakura-halo2-proofs = { path = "../common/crates/halo2_proofs" }
++zakura-jubjub = { path = "../common/crates/jubjub" }
++zakura-note-encryption = { path = "../common/crates/zcash_note_encryption" }
++zakura-orchard = { path = "../common/crates/orchard" }
++zakura-orchard-legacy = { path = "../common/crates/orchard-legacy" }
++zakura-pairing = { path = "../common/crates/pairing" }
++zakura-pasta-curves = { path = "../common/crates/pasta_curves" }
++zakura-primitives = { path = "../common/crates/zcash_primitives" }
++zakura-protocol = { path = "../common/crates/zcash_protocol" }
++zakura-reddsa = { path = "../common/crates/reddsa" }
++zakura-redjubjub = { path = "../common/crates/redjubjub" }
++zakura-sapling-crypto = { path = "../common/crates/sapling-crypto" }
++zakura-sensei = { path = "../common/crates/sensei" }
++zakura-sensei-artifacts = { path = "../common/crates/sensei-artifacts" }
++zakura-sensei-macros = { path = "../common/crates/sensei-macros" }
++zakura-sensei-shared = { path = "../common/crates/sensei-shared" }
++zakura-sinsemilla = { path = "../common/crates/sinsemilla" }
++zakura-transparent = { path = "../common/crates/zcash_transparent" }
++zakura-udon = { path = "../common/crates/udon" }
++zakura-zcash-script = { path = "../common/crates/zcash_script" }
+diff --git a/crates/zakura-chain/Cargo.toml b/crates/zakura-chain/Cargo.toml
+index 1c3286b5b0..e80606daaf 100644
+--- a/crates/zakura-chain/Cargo.toml
++++ b/crates/zakura-chain/Cargo.toml
+@@ -15,6 +15,7 @@ keywords.workspace = true
+ categories = ["asynchronous", "cryptography::cryptocurrencies", "encoding"]
+ 
+ [features]
++regtest-mlkem = ["zcash_primitives/regtest-mlkem"]
+ default = []
+ 
+ # Production features that activate extra functionality
+diff --git a/crates/zakura-chain/src/orchard/arbitrary.rs b/crates/zakura-chain/src/orchard/arbitrary.rs
+index 20c981808b..0757b74b42 100644
+--- a/crates/zakura-chain/src/orchard/arbitrary.rs
++++ b/crates/zakura-chain/src/orchard/arbitrary.rs
+@@ -58,6 +58,7 @@ impl Arbitrary for AuthorizedAction {
+     fn arbitrary_with(_args: Self::Parameters) -> Self::Strategy {
+         (any::<Action>(), any::<SpendAuthSignature>())
+             .prop_map(|(action, spend_auth_sig)| Self {
++                delivery: None,
+                 action,
+                 spend_auth_sig: spend_auth_sig.0,
+             })
+diff --git a/crates/zakura-chain/src/orchard/shielded_data.rs b/crates/zakura-chain/src/orchard/shielded_data.rs
+index 769f944d02..45c5ff1ea3 100644
+--- a/crates/zakura-chain/src/orchard/shielded_data.rs
++++ b/crates/zakura-chain/src/orchard/shielded_data.rs
+@@ -60,7 +60,11 @@ pub struct ShieldedData {
+ 
+ impl AttributedMemorySize for ShieldedData {
+     fn attributed_memory_size_bytes(&self) -> u64 {
+-        bounded_vec_capacity_bytes(&self.actions).saturating_add(vec_capacity_bytes(&self.proof.0))
++        bounded_vec_capacity_bytes(&self.actions)
++            .saturating_add(vec_capacity_bytes(&self.proof.0))
++            .saturating_add(
++                self.actions.iter().filter(|a| a.delivery.is_some()).count() as u64 * 1088,
++            )
+     }
+ }
+ 
+@@ -130,6 +134,10 @@ impl OrchardActions for AtLeastOne<AuthorizedAction> {
+     }
+ }
+ 
++/// Fixed-size opaque delivery field in experimental regtest v7 Ironwood bundles.
++#[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
++pub struct Delivery(#[serde(with = "crate::serialization::serde_adapters::bytes")] pub [u8; 1088]);
++
+ /// An authorized action description.
+ ///
+ /// Every authorized Orchard `Action` must have a corresponding `SpendAuth` signature.
+@@ -137,6 +145,9 @@ impl OrchardActions for AtLeastOne<AuthorizedAction> {
+ pub struct AuthorizedAction {
+     /// The action description of this Action.
+     pub action: Action,
++    /// Present on every action in an extended Ironwood bundle, including padding.
++    #[serde(default, skip_serializing_if = "Option::is_none")]
++    pub delivery: Option<Box<Delivery>>,
+     /// The spend signature.
+     pub spend_auth_sig: Signature<SpendAuth>,
+ }
+@@ -152,6 +163,7 @@ impl AuthorizedAction {
+     /// deserialization.
+     pub fn from_parts(action: Action, spend_auth_sig: Signature<SpendAuth>) -> AuthorizedAction {
+         AuthorizedAction {
++            delivery: None,
+             action,
+             spend_auth_sig,
+         }
+diff --git a/crates/zakura-chain/src/transaction/arbitrary.rs b/crates/zakura-chain/src/transaction/arbitrary.rs
+index 3ae1402570..05b371e4cd 100644
+--- a/crates/zakura-chain/src/transaction/arbitrary.rs
++++ b/crates/zakura-chain/src/transaction/arbitrary.rs
+@@ -1229,6 +1229,7 @@ pub fn insert_fake_orchard_shielded_data(
+ 
+     // Pair the dummy action with a fake signature
+     let dummy_authorized_action = orchard::AuthorizedAction {
++        delivery: None,
+         action: dummy_action,
+         spend_auth_sig: Signature::from([0u8; 64]),
+     };
+diff --git a/crates/zakura-chain/src/transaction/serialize.rs b/crates/zakura-chain/src/transaction/serialize.rs
+index d7f54cb1e1..8a118462b7 100644
+--- a/crates/zakura-chain/src/transaction/serialize.rs
++++ b/crates/zakura-chain/src/transaction/serialize.rs
+@@ -430,6 +430,12 @@ fn serialize_orchard_shielded_data_with_flags<W: io::Write + ?Sized>(
+     allow_cross_address_bit: bool,
+ ) -> Result<(), io::Error> {
+     let actions = &orchard_shielded_data.actions;
++    if actions.iter().any(|a| a.delivery.is_some()) {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            "older encodings cannot carry Ironwood delivery",
++        ));
++    }
+ 
+     // Denoted as `nActionsOrchard` and `vActionsOrchard` in the spec.
+     CompactSizeMessage::try_from(actions.len())?.zcash_serialize(writer)?;
+diff --git a/crates/zakura-chain/src/transaction/tests/vectors.rs b/crates/zakura-chain/src/transaction/tests/vectors.rs
+index 9a0e82126e..aecb4ded71 100644
+--- a/crates/zakura-chain/src/transaction/tests/vectors.rs
++++ b/crates/zakura-chain/src/transaction/tests/vectors.rs
+@@ -2108,6 +2108,7 @@ fn v6_txid_commits_to_ironwood_digest() {
+         shared_anchor: tree::Root::default(),
+         proof: Halo2Proof(vec![0; ::orchard::Proof::expected_proof_size(1)]),
+         actions: at_least_one![ironwood::AuthorizedAction {
++            delivery: None,
+             action,
+             spend_auth_sig: [0u8; 64].into(),
+         }],
+@@ -2166,6 +2167,7 @@ fn v6_ironwood_anchor_changes_auth_digest_not_txid() {
+         shared_anchor: test_anchor(1),
+         proof: Halo2Proof(vec![0; ::orchard::Proof::expected_proof_size(1)]),
+         actions: at_least_one![ironwood::AuthorizedAction {
++            delivery: None,
+             action,
+             spend_auth_sig: [0u8; 64].into(),
+         }],
+@@ -2477,6 +2479,7 @@ fn orchard_rk_identity_point_rejected_during_deserialization() {
+             crate::orchard::shielded_data::expected_proof_size(1)
+         ]),
+         actions: at_least_one![AuthorizedAction {
++            delivery: None,
+             action,
+             spend_auth_sig: Signature::from([0u8; 64]),
+         }],
+diff --git a/crates/zakura-chain/src/transaction/v7/codec.rs b/crates/zakura-chain/src/transaction/v7/codec.rs
+index e5df317489..b7b6a3ed81 100644
+--- a/crates/zakura-chain/src/transaction/v7/codec.rs
++++ b/crates/zakura-chain/src/transaction/v7/codec.rs
+@@ -721,7 +721,7 @@ fn read_orchard(
+     value_balance: Amount<NegativeAllowed>,
+     pool: Pool,
+ ) -> Result<orchard::ShieldedData, SerializationError> {
+-    let (actions, flags) = decode_payload(effect, |reader| {
++    let (actions, flags, fields) = decode_payload(effect, |reader| {
+         // The actions' points are decompressed together once the whole list is read.
+         let encodings: Vec<orchard::ActionEncoding> = reader.read_value()?;
+         let actions = orchard::ActionEncoding::decompress(encodings)?;
+@@ -729,10 +729,22 @@ fn read_orchard(
+             return Err(parse("an empty v7 Orchard-protocol bundle must be omitted"));
+         }
+         let bits = reader.read_u8()?;
++        // Bit 7 selects a fixed-width tail, without changing the circuit flags.
++        let extended =
++            pool == Pool::Ironwood && cfg!(feature = "regtest-mlkem") && bits & 0x80 != 0;
++        let bits = if extended { bits & !0x80 } else { bits };
+         if bits & !pool.allowed_flag_bits() != 0 {
+             return Err(parse("invalid reserved orchard flags"));
+         }
+-        Ok((actions, orchard::Flags::from_bits_retain(bits)))
++        let mut fields = Vec::new();
++        if extended {
++            for _ in 0..actions.len() {
++                let mut field = Box::new(orchard::shielded_data::Delivery([0; 1088]));
++                reader.read_exact(&mut field.0)?;
++                fields.push(field);
++            }
++        }
++        Ok((actions, orchard::Flags::from_bits_retain(bits), fields))
+     })?;
+     let (shared_anchor, proof, sigs, binding_sig) = decode_payload(auth, |reader| {
+         let shared_anchor: orchard::tree::Root = reader.read_value()?;
+@@ -745,10 +757,15 @@ fn read_orchard(
+         let binding_sig: Signature<Binding> = reader.read_value()?;
+         Ok((shared_anchor, proof, sigs, binding_sig))
+     })?;
++    let mut fields = fields.into_iter();
+     let actions: AtLeastOne<orchard::AuthorizedAction> = actions
+         .into_iter()
+         .zip(sigs)
+-        .map(|(action, sig)| orchard::AuthorizedAction::from_parts(action, sig))
++        .map(|(action, sig)| orchard::AuthorizedAction {
++            action,
++            spend_auth_sig: sig,
++            delivery: fields.next(),
++        })
+         .collect::<Vec<_>>()
+         .try_into()?;
+     Ok(orchard::ShieldedData {
+@@ -1039,6 +1056,25 @@ fn write_orchard_effects<W: io::Write + ?Sized>(
+             "invalid reserved orchard flags",
+         ));
+     }
++    if bundle.actions.iter().any(|a| a.delivery.is_some()) {
++        if pool != Pool::Ironwood || !cfg!(feature = "regtest-mlkem") {
++            return Err(io::Error::new(
++                io::ErrorKind::InvalidData,
++                "unsupported Ironwood delivery",
++            ));
++        }
++        writer.write_u8(bundle.flags.bits() | 0x80)?;
++        for a in bundle.actions.iter() {
++            let field = a.delivery.as_ref().ok_or_else(|| {
++                io::Error::new(
++                    io::ErrorKind::InvalidData,
++                    "missing Ironwood delivery field",
++                )
++            })?;
++            writer.write_all(&field.0)?;
++        }
++        return Ok(());
++    }
+     writer.write_u8(bundle.flags.bits())
+ }
+ 
+diff --git a/crates/zakura-chain/src/transaction/v7/digest.rs b/crates/zakura-chain/src/transaction/v7/digest.rs
+index d3374f8588..e63ea0afa6 100644
+--- a/crates/zakura-chain/src/transaction/v7/digest.rs
++++ b/crates/zakura-chain/src/transaction/v7/digest.rs
+@@ -258,7 +258,13 @@ fn orchard_effects_digest(bundle: &orchard::ShieldedData, pool: Pool) -> [u8; 32
+     for digest in zip244::hash_bundle_actions(bundle, format) {
+         h.update(digest.as_bytes());
+     }
+-    h.update(&[bundle.flags.bits()]);
++    let extended = pool == Pool::Ironwood && bundle.actions.iter().any(|a| a.delivery.is_some());
++    h.update(&[bundle.flags.bits() | if extended { 0x80 } else { 0 }]);
++    if extended {
++        for field in bundle.actions.iter().filter_map(|a| a.delivery.as_ref()) {
++            h.update(&field.0);
++        }
++    }
+     finalize_node_hash(h)
+ }
+ 
+diff --git a/crates/zakura-chain/src/transaction/v7/tests/rejection.rs b/crates/zakura-chain/src/transaction/v7/tests/rejection.rs
+index 8b198b4b64..126d0de454 100644
+--- a/crates/zakura-chain/src/transaction/v7/tests/rejection.rs
++++ b/crates/zakura-chain/src/transaction/v7/tests/rejection.rs
+@@ -468,3 +468,38 @@ fn rejects_coinbase_sapling_spends_early() {
+         &envelope.encode()
+     )));
+ }
++
++#[test]
++fn ironwood_delivery_has_exactly_one_field_per_action_and_requires_opt_in() {
++    let _guard = zakura_test::init();
++    let mut envelope = full_vector();
++    let original = decode(&envelope.encode()).unwrap();
++    let count = original.ironwood_shielded_data().unwrap().actions.len();
++    let effect = envelope.effect_mut(4);
++    *effect.last_mut().unwrap() |= 0x80;
++    effect.extend(vec![42; 1088 * count]);
++    let bytes = envelope.encode();
++    if cfg!(feature = "regtest-mlkem") {
++        let tx = assert_accepted(&bytes, "complete Ironwood delivery");
++        assert_ne!(tx.hash(), original.hash());
++        assert_eq!(tx.hash().0, *common_read(&bytes).unwrap().txid().as_ref());
++    } else {
++        assert_rejected(&bytes, "extension disabled");
++    }
++    envelope.effect_mut(4).pop();
++    assert_rejected(&envelope.encode(), "truncated delivery");
++    envelope.effect_mut(4).extend([42, 42]);
++    assert_rejected(&envelope.encode(), "trailing delivery byte");
++    let mut orchard = full_vector();
++    let effect = orchard.effect_mut(3);
++    *effect.last_mut().unwrap() |= 0x80;
++    effect.extend(vec![
++        42;
++        1088 * original
++            .orchard_shielded_data()
++            .unwrap()
++            .actions
++            .len()
++    ]);
++    assert_rejected(&orchard.encode(), "delivery in the wrong pool");
++}
+diff --git a/crates/zakura-consensus/src/transaction.rs b/crates/zakura-consensus/src/transaction.rs
+index ace0cc8efa..079b686abb 100644
+--- a/crates/zakura-consensus/src/transaction.rs
++++ b/crates/zakura-consensus/src/transaction.rs
+@@ -517,6 +517,7 @@ where
+             check::has_inputs_and_outputs(&tx)?;
+             check::has_enough_orchard_flags(&tx)?;
+             check::has_enough_ironwood_flags(&tx)?;
++            check::ironwood_delivery_network(&tx,&network)?;
+             check::orchard_cross_address_disabled(&tx)?;
+             match check::consensus_branch_id(&tx, req.height(), &network) {
+                 Err(TransactionError::WrongConsensusBranchId)
+diff --git a/crates/zakura-consensus/src/transaction/check.rs b/crates/zakura-consensus/src/transaction/check.rs
+index 3ba6b6a5d7..d6faf30a3b 100644
+--- a/crates/zakura-consensus/src/transaction/check.rs
++++ b/crates/zakura-consensus/src/transaction/check.rs
+@@ -36,6 +36,27 @@ pub fn version_has_a_verifier(tx: &Transaction) -> Result<(), TransactionError>
+     Ok(())
+ }
+ 
++/// Even a binary compiled for the experiment must reject this encoding on public networks.
++pub(super) fn ironwood_delivery_network(
++    tx: &Transaction,
++    network: &Network,
++) -> Result<(), TransactionError> {
++    let Some(bundle) = tx.ironwood_shielded_data() else {
++        return Ok(());
++    };
++    if bundle.actions.iter().any(|a| a.delivery.is_some())
++        && (!network.is_regtest()
++            || tx.is_coinbase()
++            || tx.version() != 7
++            || bundle.actions.iter().any(|a| a.delivery.is_none()))
++    {
++        return Err(TransactionError::V7RuleViolated(
++            "ML-KEM delivery requires a complete non-coinbase regtest v7 Ironwood bundle".into(),
++        ));
++    }
++    Ok(())
++}
++
+ /// Checks if the transaction's lock time allows this transaction to be included in a block.
+ ///
+ /// Arguments:
+diff --git a/crates/zakura-consensus/src/transaction/tests/v7.rs b/crates/zakura-consensus/src/transaction/tests/v7.rs
+index cb0dbc6c49..eb03ce9e28 100644
+--- a/crates/zakura-consensus/src/transaction/tests/v7.rs
++++ b/crates/zakura-consensus/src/transaction/tests/v7.rs
+@@ -1204,3 +1204,47 @@ async fn mempool_admits_a_signed_v7_shielding_transaction() {
+     assert_eq!(transaction.unpaid_actions, 0);
+     assert_eq!(transaction.transaction.id(), tx.unmined_id());
+ }
++
++#[test]
++fn ironwood_delivery_is_limited_to_complete_non_coinbase_regtest_bundles() {
++    let _guard = zakura_test::init();
++    let mut tx = SHIELDING_TO_IRONWOOD.tx.clone();
++    let regtest = Network::new_regtest(Default::default());
++    let check = check::ironwood_delivery_network;
++    assert!(check(&tx, &Network::Mainnet).is_ok());
++    let Transaction::V7 {
++        ironwood_shielded_data: Some(data),
++        ..
++    } = &mut tx
++    else {
++        unreachable!()
++    };
++    for action in data.actions.iter_mut() {
++        action.delivery = Some(Box::new(zakura_chain::orchard::shielded_data::Delivery(
++            [1; 1088],
++        )));
++    }
++    assert!(check(&tx, &regtest).is_ok());
++    assert!(check(&tx, &Network::Mainnet).is_err());
++    assert!(check(&tx, &Network::new_default_testnet()).is_err());
++    let mut cb = coinbase(balanced_transfer_deltas());
++    let Transaction::V7 {
++        ironwood_shielded_data: Some(data),
++        ..
++    } = &mut tx
++    else {
++        unreachable!()
++    };
++    let Transaction::V7 {
++        ironwood_shielded_data,
++        ..
++    } = &mut cb
++    else {
++        unreachable!()
++    };
++    *ironwood_shielded_data = Some(data.clone());
++    assert!(check(&cb, &regtest).is_err());
++    assert!(data.actions.len() > 1);
++    data.actions.iter_mut().next().unwrap().delivery = None;
++    assert!(check(&tx, &regtest).is_err());
++}
+diff --git a/crates/zakura-mempool/src/machine/tests.rs b/crates/zakura-mempool/src/machine/tests.rs
+index 19871ec6ae..b30d893201 100644
+--- a/crates/zakura-mempool/src/machine/tests.rs
++++ b/crates/zakura-mempool/src/machine/tests.rs
+@@ -142,6 +142,7 @@ pub(crate) fn build(
+             shared_anchor: tree::Root::default(),
+             proof: Halo2Proof(vec![0; 4992]),
+             actions: at_least_one![ironwood::AuthorizedAction {
++                delivery: None,
+                 action,
+                 spend_auth_sig: [0u8; 64].into(),
+             }],
+diff --git a/crates/zakura-mempool/src/storage/fixtures.rs b/crates/zakura-mempool/src/storage/fixtures.rs
+index c4f373fd4e..d20b7b61a5 100644
+--- a/crates/zakura-mempool/src/storage/fixtures.rs
++++ b/crates/zakura-mempool/src/storage/fixtures.rs
+@@ -71,6 +71,7 @@ impl TxFactory {
+                 shared_anchor: tree::Root::default(),
+                 proof: Halo2Proof(vec![0; 4992 + padding]),
+                 actions: at_least_one![ironwood::AuthorizedAction {
++                    delivery: None,
+                     action,
+                     spend_auth_sig: [0u8; 64].into(),
+                 }],
+diff --git a/crates/zakura-mempool/src/storage/tests/vectors.rs b/crates/zakura-mempool/src/storage/tests/vectors.rs
+index a2db25fac5..6a65a4205d 100644
+--- a/crates/zakura-mempool/src/storage/tests/vectors.rs
++++ b/crates/zakura-mempool/src/storage/tests/vectors.rs
+@@ -65,6 +65,7 @@ fn ironwood_v6_tx(
+             shared_anchor: tree::Root::default(),
+             proof: Halo2Proof(vec![0; 4992]),
+             actions: at_least_one![ironwood::AuthorizedAction {
++                delivery: None,
+                 action,
+                 spend_auth_sig: [0u8; 64].into(),
+             }],
+diff --git a/crates/zakura-rpc/src/methods/types/get_block_template/zip317/selection_tests.rs b/crates/zakura-rpc/src/methods/types/get_block_template/zip317/selection_tests.rs
+index e471aa2fd5..b5f2e2079e 100644
+--- a/crates/zakura-rpc/src/methods/types/get_block_template/zip317/selection_tests.rs
++++ b/crates/zakura-rpc/src/methods/types/get_block_template/zip317/selection_tests.rs
+@@ -175,6 +175,7 @@ impl Factory {
+                 .try_into()
+                 .expect("a u64 is below the Pallas field modulus");
+             authorized.push(ironwood::AuthorizedAction {
++                delivery: None,
+                 action,
+                 spend_auth_sig: [0; 64].into(),
+             });
+diff --git a/crates/zakura-rpc/src/methods/types/transaction.rs b/crates/zakura-rpc/src/methods/types/transaction.rs
+index 98b77d19cd..1237027453 100644
+--- a/crates/zakura-rpc/src/methods/types/transaction.rs
++++ b/crates/zakura-rpc/src/methods/types/transaction.rs
+@@ -2125,6 +2125,7 @@ mod tests {
+             shared_anchor: tree::Root::default(),
+             proof: proof.clone(),
+             actions: at_least_one![ironwood::AuthorizedAction {
++                delivery: None,
+                 action,
+                 spend_auth_sig: [7u8; 64].into(),
+             }],
+diff --git a/crates/zakura-rpc/src/methods/types/transaction/v7_tests.rs b/crates/zakura-rpc/src/methods/types/transaction/v7_tests.rs
+index 35d1145987..a8e49e0a36 100644
+--- a/crates/zakura-rpc/src/methods/types/transaction/v7_tests.rs
++++ b/crates/zakura-rpc/src/methods/types/transaction/v7_tests.rs
+@@ -180,6 +180,7 @@ fn v7_shielded_transaction_object() {
+         shared_anchor: tree::Root::default(),
+         proof: Halo2Proof(vec![1; ::orchard::Proof::expected_proof_size(1)]),
+         actions: at_least_one![ironwood::AuthorizedAction {
++            delivery: None,
+             action,
+             spend_auth_sig: [7u8; 64].into(),
+         }],
+diff --git a/crates/zakura-state/src/service/finalized_state/tests/rollback.rs b/crates/zakura-state/src/service/finalized_state/tests/rollback.rs
+index 9cd1ae983b..aa98df9ee6 100644
+--- a/crates/zakura-state/src/service/finalized_state/tests/rollback.rs
++++ b/crates/zakura-state/src/service/finalized_state/tests/rollback.rs
+@@ -616,6 +616,7 @@ pub(super) fn ironwood_v6_tx(expiry_height: Height) -> (Arc<Transaction>, ironwo
+         shared_anchor: tree::Root::default(),
+         proof: Halo2Proof(vec![0; 4992]),
+         actions: at_least_one![ironwood::AuthorizedAction {
++            delivery: None,
+             action,
+             spend_auth_sig: [0u8; 64].into(),
+         }],
+diff --git a/crates/zakura-state/src/service/tests.rs b/crates/zakura-state/src/service/tests.rs
+index 9e90a245cf..59a3ffb1d7 100644
+--- a/crates/zakura-state/src/service/tests.rs
++++ b/crates/zakura-state/src/service/tests.rs
+@@ -4396,6 +4396,7 @@ async fn v6_anchor_failures_defer_to_the_auth_data_commitment() {
+             shared_anchor: anchor(1),
+             proof: Halo2Proof(vec![0; ::orchard::Proof::expected_proof_size(1)]),
+             actions: at_least_one![ironwood::AuthorizedAction {
++                delivery: None,
+                 action,
+                 spend_auth_sig: [0u8; 64].into(),
+             }],
+diff --git a/crates/zakurad/Cargo.toml b/crates/zakurad/Cargo.toml
+index 4dee7a96c2..716aa8bc38 100644
+--- a/crates/zakurad/Cargo.toml
++++ b/crates/zakurad/Cargo.toml
+@@ -58,6 +58,7 @@ features = [
+ ]
+ 
+ [features]
++regtest-mlkem = ["zakura-chain/regtest-mlkem"]
+ # In release builds, don't compile debug logging code, to improve performance.
+ default-release-binaries = ["release_max_level_info", "prometheus", "indexer-rpc", "x86_64-asm"]
+ 
+diff --git a/crates/zakurad/src/components/mempool/storage/fixtures.rs b/crates/zakurad/src/components/mempool/storage/fixtures.rs
+index c4f373fd4e..d20b7b61a5 100644
+--- a/crates/zakurad/src/components/mempool/storage/fixtures.rs
++++ b/crates/zakurad/src/components/mempool/storage/fixtures.rs
+@@ -71,6 +71,7 @@ impl TxFactory {
+                 shared_anchor: tree::Root::default(),
+                 proof: Halo2Proof(vec![0; 4992 + padding]),
+                 actions: at_least_one![ironwood::AuthorizedAction {
++                    delivery: None,
+                     action,
+                     spend_auth_sig: [0u8; 64].into(),
+                 }],
+diff --git a/crates/zakurad/src/components/mempool/storage/tests/vectors.rs b/crates/zakurad/src/components/mempool/storage/tests/vectors.rs
+index c78cfa60f7..998ff0bf5d 100644
+--- a/crates/zakurad/src/components/mempool/storage/tests/vectors.rs
++++ b/crates/zakurad/src/components/mempool/storage/tests/vectors.rs
+@@ -67,6 +67,7 @@ fn ironwood_v6_tx(
+             shared_anchor: tree::Root::default(),
+             proof: Halo2Proof(vec![0; 4992]),
+             actions: at_least_one![ironwood::AuthorizedAction {
++                delivery: None,
+                 action,
+                 spend_auth_sig: [0u8; 64].into(),
+             }],
+@@ -577,6 +578,7 @@ fn verified_v7_tx(
+             shared_anchor: tree::Root::default(),
+             proof: Halo2Proof(vec![0; 4992]),
+             actions: at_least_one![ironwood::AuthorizedAction {
++                delivery: None,
+                 action,
+                 spend_auth_sig: [0u8; 64].into(),
+             }],
+diff --git a/crates/zakurad/tests/acceptance.rs b/crates/zakurad/tests/acceptance.rs
+index 28021ccf2e..e6bdf5c1fc 100644
+--- a/crates/zakurad/tests/acceptance.rs
++++ b/crates/zakurad/tests/acceptance.rs
+@@ -2700,6 +2700,13 @@ async fn regtest_v7_transactions_across_nu8() -> Result<()> {
+     common::zip248::v7_transactions_across_nu8_test().await
+ }
+ 
++/// Receive a hybrid Ironwood note from a mined block, then spend it to a legacy receiver.
++#[cfg(feature = "regtest-mlkem")]
++#[tokio::test(flavor = "multi_thread")]
++async fn regtest_ironwood_mlkem768_to_legacy() -> Result<()> {
++    common::zip248::hybrid_to_legacy().await
++}
++
+ /// Four 10-of-20 inputs fit the default mempool limit and a fifth exceeds it.
+ #[tokio::test(flavor = "multi_thread")]
+ async fn regtest_four_input_threshold_payment() -> Result<()> {
+diff --git a/crates/zakurad/tests/common/zip248.rs b/crates/zakurad/tests/common/zip248.rs
+index 1f302f4959..e7bea8716b 100644
+--- a/crates/zakurad/tests/common/zip248.rs
++++ b/crates/zakurad/tests/common/zip248.rs
+@@ -58,6 +58,10 @@ use super::{
+ 
+ pub(crate) mod threshold;
+ mod wallet;
++#[cfg(feature = "regtest-mlkem")]
++pub(crate) async fn hybrid_to_legacy() -> Result<()> {
++    wallet::mlkem::hybrid_to_legacy().await
++}
+ 
+ use wallet::{
+     output, p2sh, push_script, v7_transfer, with_unlock_script, Coin, CommonBuilt, TestKey,
+diff --git a/crates/zakurad/tests/common/zip248/mlkem.rs b/crates/zakurad/tests/common/zip248/mlkem.rs
+new file mode 100644
+index 0000000000..8dc8207de2
+--- /dev/null
++++ b/crates/zakurad/tests/common/zip248/mlkem.rs
+@@ -0,0 +1,219 @@
++//! Round trip using only transaction bytes fetched from the regtest node for scanning.
++use super::{
++    super::{nu8_regtest, V7Chain, TEST_TIMEOUT},
++    build, builder, witness_for, zatoshis, CommonBuilt, IronwoodNote, TestKey, IRONWOOD_FEE,
++};
++use eyre::{eyre, Result};
++use orchard::{
++    keys::{Diversifier, FullViewingKey, Scope, SpendAuthorizingKey, SpendingKey},
++    regtest_mlkem::{self, IncomingKey, Receiver},
++    tree::MerkleHashOrchard,
++};
++use std::convert::Infallible;
++use zakura_chain::{
++    serialization::{ZcashDeserializeInto, ZcashSerialize},
++    transaction::Transaction,
++};
++use zcash_primitives::transaction::{Transaction as WalletTx, TxVersion};
++use zcash_protocol::{consensus::BranchId, memo::MemoBytes};
++use zcash_transparent::builder::TransparentSigningSet;
++
++fn new_account() -> SpendingKey {
++    loop {
++        if let Some(sk) = Option::from(SpendingKey::from_bytes(rand_10::random())) {
++            return sk;
++        }
++    }
++}
++
++/// Each leg has its own transaction. The block also contains the miner's coinbase.
++async fn read_mined(chain: &V7Chain, height: u32, expected: &Transaction) -> Result<WalletTx> {
++    let block = chain.node.block(height.try_into()?).await?;
++    let tx = block
++        .transactions
++        .iter()
++        .find(|t| t.hash() == expected.hash())
++        .ok_or_else(|| eyre!("payment missing at {height}"))?;
++    let bytes = tx.zcash_serialize_to_vec()?;
++    let parsed = WalletTx::read(&bytes[..], BranchId::Nu8)?;
++    assert_eq!(*parsed.txid().as_ref(), expected.hash().0);
++    let mut roundtrip = Vec::new();
++    parsed.write(&mut roundtrip)?;
++    assert_eq!(bytes, roundtrip);
++    let bundle = parsed
++        .ironwood_bundle()
++        .ok_or_else(|| eyre!("missing Ironwood bundle"))?;
++    assert_eq!(bundle.actions().len(), 2);
++    for action in bundle.actions() {
++        let field = action
++            .opaque()
++            .ok_or_else(|| eyre!("missing opaque delivery"))?;
++        assert_eq!(field.len(), 1088);
++        assert!(field.iter().any(|b| *b != 0));
++    }
++    eprintln!(
++        "regtest height={height} txid={} wire_bytes={} actions=2 opaque_bytes=2176",
++        tx.hash(),
++        bytes.len()
++    );
++    Ok(parsed)
++}
++
++/// Keep the original authorization and change only the selected opaque bytes.
++async fn reject_modified(chain: &V7Chain, payment: &CommonBuilt) -> Result<()> {
++    payment.assert_digests_agree();
++    let original = payment.tx.zcash_serialize_to_vec()?;
++    for action in payment.tx.ironwood_shielded_data().unwrap().actions.iter() {
++        let ct = &action.delivery.as_ref().unwrap().0;
++        let index = original.windows(ct.len()).position(|w| w == ct).unwrap();
++        let mut changed = original.clone();
++        changed[index] ^= 1;
++        let modified: Transaction = changed.as_slice().zcash_deserialize_into()?;
++        assert_ne!(modified.hash(), payment.tx.hash());
++        assert_eq!(modified.auth_digest(), payment.tx.auth_digest());
++        let rejection = chain.node.send_rejected_bytes(&changed).await?;
++        eprintln!("regtest modified delivery rejected: {rejection}");
++    }
++    Ok(())
++}
++
++pub(crate) async fn hybrid_to_legacy() -> Result<()> {
++    let _guard = zakura_test::init();
++    tokio::time::timeout(TEST_TIMEOUT, run()).await?
++}
++
++async fn run() -> Result<()> {
++    let alice = TestKey::new();
++    let alice_ovk = FullViewingKey::from(&new_account()).to_ovk(Scope::External);
++    let bob_sk = new_account();
++    let bob = FullViewingKey::from(&bob_sk);
++    let carol = FullViewingKey::from(&new_account());
++    let bob_address = bob.address(Diversifier::from_bytes([1; 11]), Scope::External);
++    let carol_address = carol.address(Diversifier::from_bytes([2; 11]), Scope::External);
++    let kem = IncomingKey::generate();
++    let raw = kem.receiver(bob_address);
++    assert!(Receiver::hybrid(&raw[..43]).is_none());
++    let receiver = Receiver::hybrid(&raw).ok_or_else(|| eyre!("invalid hybrid receiver"))?;
++
++    let mut chain = V7Chain::start(nu8_regtest(1), &alice).await?;
++    chain.generate(101).await?;
++    let coin = chain.coinbase_coin(&alice, 1).await?;
++    let received = coin.value() - IRONWOOD_FEE;
++    let mut first = builder(
++        &chain.net,
++        chain.next_height(),
++        TxVersion::V7,
++        Some(orchard::Anchor::empty_tree()),
++    )?;
++    let mut keys = TransparentSigningSet::new();
++    alice.add_input(&mut first, &mut keys, &coin)?;
++    let memo = MemoBytes::from_bytes(b"hybrid to Bob")?;
++    first
++        .add_regtest_ironwood_output::<Infallible>(
++            alice_ovk.clone(),
++            receiver,
++            zatoshis(received)?,
++            memo.clone(),
++        )
++        .map_err(|e| eyre!("{e:?}"))?;
++    let first = build(first, &keys, &[])?;
++    reject_modified(&chain, &first).await?;
++    chain.mine(&[&first.tx]).await?;
++    let first_height = chain.tip;
++    let mined = read_mined(&chain, first_height, &first.tx).await?;
++    let bundle = mined.ironwood_bundle().unwrap();
++    let ivk = bob.to_ivk(Scope::External);
++    assert!(bundle.decrypt_outputs_with_keys(&[ivk.clone()]).is_empty());
++    let ivk = ivk.prepare();
++    let wrong_key = IncomingKey::generate();
++    let wrong_ivk = carol.to_ivk(Scope::External).prepare();
++    let mut hits = Vec::new();
++    for (i, a) in bundle.actions().iter().enumerate() {
++        assert!(wrong_key.decrypt(&ivk, a).is_none());
++        assert!(kem.decrypt(&wrong_ivk, a).is_none());
++        if let Some(output) = kem.decrypt(&ivk, a) {
++            assert_eq!(regtest_mlkem::recover(&alice_ovk, a), Some(output));
++            hits.push((i, output));
++        }
++    }
++    assert_eq!(hits.len(), 1);
++    let (position, (note, address, plaintext)) = hits.pop().unwrap();
++    assert_eq!(address, bob_address);
++    assert_eq!(note.value().inner(), received);
++    assert_eq!(plaintext, memo.into_bytes());
++    let nullifier = note.nullifier(&bob);
++    eprintln!(
++        "Bob decrypted {received} zatoshis at action {position}. EC alone and wrong keys failed."
++    );
++    // There are no preceding Ironwood outputs on this chain. Include both the
++    // payment and the shuffled padding commitment from the mined block.
++    let funded = IronwoodNote {
++        note,
++        position,
++        commitments: bundle
++            .actions()
++            .iter()
++            .map(|a| MerkleHashOrchard::from_cmx(a.cmx()))
++            .collect(),
++    };
++    let witness = witness_for(&funded)?;
++    let mut second = builder(
++        &chain.net,
++        chain.next_height(),
++        TxVersion::V7,
++        Some(witness.root().into()),
++    )?;
++    second
++        .add_ironwood_spend::<Infallible>(bob.clone(), funded.note, witness.path().unwrap().into())
++        .map_err(|e| eyre!("{e:?}"))?;
++    // Two Ironwood actions and no transparent inputs or outputs.
++    let paid = received - 10_000;
++    let memo = MemoBytes::from_bytes(b"legacy to Carol")?;
++    let bob_ovk = bob.to_ovk(Scope::External);
++    second
++        .add_regtest_ironwood_output::<Infallible>(
++            bob_ovk.clone(),
++            Receiver::legacy(carol_address),
++            zatoshis(paid)?,
++            memo.clone(),
++        )
++        .map_err(|e| eyre!("{e:?}"))?;
++    let second = build(
++        second,
++        &TransparentSigningSet::new(),
++        &[SpendAuthorizingKey::from(&bob_sk)],
++    )?;
++    reject_modified(&chain, &second).await?;
++    chain.mine(&[&second.tx]).await?;
++    let second_height = chain.tip;
++    let mined = read_mined(&chain, second_height, &second.tx).await?;
++    let bundle = mined.ironwood_bundle().unwrap();
++    assert_eq!(
++        bundle
++            .actions()
++            .iter()
++            .filter(|a| *a.nullifier() == nullifier)
++            .count(),
++        1
++    );
++    let carol_ivk = carol.to_ivk(Scope::External);
++    let mut legacy = bundle.decrypt_outputs_with_keys(&[carol_ivk]);
++    assert_eq!(legacy.len(), 1);
++    let (pos, _, note, addr, plaintext) = legacy.pop().unwrap();
++    assert_eq!(addr, carol_address);
++    assert_eq!(plaintext, memo.into_bytes());
++    assert_eq!(note.value().inner(), paid);
++    assert_eq!(
++        bundle.recover_output_with_ovk(pos, &bob_ovk),
++        Some((note, addr, plaintext))
++    );
++    eprintln!(
++        "Bob's mined nullifier matched. Carol recovered {paid} zatoshis with native Ironwood."
++    );
++    let txs = [first.tx, second.tx];
++    let chain = chain.restart_and_compare(&txs).await?;
++    read_mined(&chain, first_height, &txs[0]).await?;
++    read_mined(&chain, second_height, &txs[1]).await?;
++    chain.node.stop()?;
++    Ok(())
++}
+diff --git a/crates/zakurad/tests/common/zip248/wallet.rs b/crates/zakurad/tests/common/zip248/wallet.rs
+index aaacd5d187..3f5e0195d1 100644
+--- a/crates/zakurad/tests/common/zip248/wallet.rs
++++ b/crates/zakurad/tests/common/zip248/wallet.rs
+@@ -325,27 +325,10 @@ pub(crate) fn unshield_from_ironwood(
+     note: &IronwoodNote,
+     key: &TestKey,
+ ) -> Result<CommonBuilt> {
+-    let mut tree = CommitmentTree::<MerkleHashOrchard, 32>::empty();
+-    let mut witness = None;
+-    for (position, commitment) in note.commitments.iter().enumerate() {
+-        match &mut witness {
+-            None => {
+-                tree.append(*commitment)
+-                    .map_err(|_| eyre!("the tree has room"))?;
+-                if position == note.position {
+-                    witness = IncrementalWitness::from_tree(tree.clone());
+-                }
+-            }
+-            Some(witness) => witness
+-                .append(*commitment)
+-                .map_err(|_| eyre!("the witness has room"))?,
+-        }
+-    }
+-    let witness = witness.ok_or_else(|| eyre!("the note is in its block's commitments"))?;
++    let witness = witness_for(note)?;
+     let path = witness
+         .path()
+         .ok_or_else(|| eyre!("the witness has a path"))?;
+-
+     let spending_key = ironwood_spending_key();
+     let mut builder = builder(net, height, TxVersion::V7, Some(witness.root().into()))?;
+     builder
+@@ -363,6 +346,30 @@ pub(crate) fn unshield_from_ironwood(
+     )
+ }
+ 
++fn witness_for(note: &IronwoodNote) -> Result<IncrementalWitness<MerkleHashOrchard, 32>> {
++    let mut tree = CommitmentTree::<MerkleHashOrchard, 32>::empty();
++    let mut witness = None;
++    for (position, commitment) in note.commitments.iter().enumerate() {
++        match &mut witness {
++            None => {
++                tree.append(*commitment)
++                    .map_err(|_| eyre!("the tree has room"))?;
++                if position == note.position {
++                    witness = IncrementalWitness::from_tree(tree.clone());
++                }
++            }
++            Some(witness) => witness
++                .append(*commitment)
++                .map_err(|_| eyre!("the witness has room"))?,
++        }
++    }
++    witness.ok_or_else(|| eyre!("the note is in its block's commitments"))
++}
++
++#[cfg(feature = "regtest-mlkem")]
++#[path = "mlkem.rs"]
++pub(crate) mod mlkem;
++
+ fn ironwood_spending_key() -> SpendingKey {
+     SpendingKey::from_bytes([7; 32]).expect("valid spending key")
+ }
+diff --git a/docs/changelog/unreleased/3019.md b/docs/changelog/unreleased/3019.md
+new file mode 100644
+index 0000000000..a52656ae43
+--- /dev/null
++++ b/docs/changelog/unreleased/3019.md
+@@ -0,0 +1,3 @@
++<!-- changelog: none -->
++
++This private regtest experiment is disabled in standard node builds.
+diff --git a/docs/ironwood-mlkem-regtest.md b/docs/ironwood-mlkem-regtest.md
+new file mode 100644
+index 0000000000..6ebd22b399
+--- /dev/null
++++ b/docs/ironwood-mlkem-regtest.md
+@@ -0,0 +1,26 @@
++# Ironwood ML-KEM-768 regtest
++
++Use two sibling local checkouts named `zakura` and `common`. This branch patches the Common dependencies in Cargo.toml to the sibling directory. Use Common commit `25bf277f213fcea33034f4e3b5e3222c16f2cfaa` (based on the sources published as Common 7.0.0). The branch is a local experiment. Keep its incompatible transaction format on a disposable regtest chain.
++
++## Run the payment test
++
++From the Zakura checkout, using the normal Rust and native dependencies needed to build Zakura, run
++
++```sh
++cargo test --locked -p zakura --features regtest-mlkem --test acceptance -- \
++  --exact regtest_ironwood_mlkem768_to_legacy --nocapture
++```
++
++The test starts its own node, mines mature transparent funding, and submits two v7 transactions through RPC. Each must enter the mempool, appear in the block template, pass proposal validation and be mined. The test uses an isolated data directory and stops the node at the end. It requires neither an existing wallet nor a running node. Keys and transaction IDs change on each run.
++
++1. Alice pays Bob's hybrid Ironwood receiver. Bob uses both his incoming viewing key and his independent ML-KEM private key to scan the transaction fetched from the chain. Native EC decryption and either wrong key must fail.
++2. Bob constructs a witness using the commitments in the mined transaction. The test's earlier blocks contain no Ironwood outputs. He spends the recovered note to Carol's ordinary Ironwood address, deducting the shielded transaction fee. The second mined transaction must contain the nullifier of the recovered note exactly once. Carol decrypts with Common's native Ironwood reader.
++3. Both senders check outgoing recovery. The node must reject changes to every opaque field after signing. After restarting the node, the test reads both payments back again.
++
++## Encoding and scope
++
++The opt-in v7 Ironwood effecting payload sets bit 7 of the wire flag byte and appends one 1,088-byte opaque field per action after that byte, in action order. Both implementations hash the extended wire flag and the concatenated fields after the three existing action digests. The proof and the circuit use the original flags. The decoder enforces the full length. Consensus rejects this extension outside non-coinbase regtest payments. Normal v7 payments remain valid. Each extended bundle includes the same number of fields as actions, including padding. The node treats these bytes as opaque.
++
++The raw hybrid receiver contains a 43-byte native address and a validated 1,184-byte ML-KEM-768 public key. The sender combines the native EC-derived note key and the 32-byte KEM secret using HKDF-SHA256. The derivation binds the suite, hash of the KEM key, ephemeral public key, note commitment and KEM ciphertext. The hybrid outgoing field encrypts the diversified EC public key and the final note key for the sender. Legacy and padding outputs use disposable encapsulations. Legacy payments retain EC-only confidentiality.
++
++The test uses synthetic funds and full-block scanning with Common wallet code. It does not implement wallet persistence, seed recovery, a Unified Address type, lightwalletd, PCZT signing or hardware wallet support. Sender recovery alone cannot prove recipient decryptability. A production design needs cryptographic review, a downgrade-resistant address format, key derivation, a network upgrade and a bandwidth assessment.
