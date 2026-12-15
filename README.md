@@ -42,6 +42,12 @@ The [original run](regtest.log) and [package rerun](replay.log) took 26.50 and 2
 
 Start review in `zakura/crates/zakurad/tests/common/zip248/mlkem.rs` for the two payments and `common/crates/orchard/src/regtest_mlkem.rs` for encryption and recovery. The checksums help detect file changes. Use a trusted Git revision of this package to establish provenance.
 
+## Diversifiers and scanning
+
+The test creates one hybrid receiver. It preserves Ironwood’s 11-byte diversifier and 32-byte diversified EC public key, then appends a separately generated 1,184-byte ML-KEM public key. The experiment never derives an ML-KEM key from a diversifier.
+
+Reusing an ML-KEM public key across receivers links their addresses to anyone who sees both. The on-chain field carries the ciphertext, not that public key. Giving each address its own ML-KEM key would remove the repeated bytes, but the diversifier is encrypted inside the note. With this scanner a wallet may have to try every candidate ML-KEM key per action before it can read the diversifier. Efficient, unlinkable multi-address scanning remains open.
+
 ## Scope
 
 The opt-in `regtest-mlkem` feature uses a custom v7 encoding, raw receivers and full-block scanning. An old address can receive an EC-only payment through a client that understands this encoding. An unmodified node or wallet cannot be assumed to parse it. The experiment does not establish post-quantum spending security, production cryptographic safety, wallet backup, compact scanning or network upgrade readiness.
