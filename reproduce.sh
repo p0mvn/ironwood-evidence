@@ -23,7 +23,7 @@ restore() {
     git -C "$repo" bundle verify "$package/$name.bundle"
     git -C "$repo" fetch -q --no-tags "$package/$name.bundle" HEAD
     test "$(git -C "$repo" rev-parse FETCH_HEAD)" = "$head"
-    test "$(git -C "$repo" rev-parse "$head^")" = "$base"
+    git -C "$repo" merge-base --is-ancestor "$base" "$head"
     git -C "$repo" checkout --quiet --detach "$head"
     git -C "$repo" apply --reverse --check "$package/$name.patch"
     git -C "$repo" apply --cached --reverse "$package/$name.patch"
@@ -33,15 +33,20 @@ restore() {
     printf 'Verified %s %s\n' "$name" "$head"
 }
 
-restore common fd65a9512b45628f79444fb87f53cb1df1ac9933 25bf277f213fcea33034f4e3b5e3222c16f2cfaa \
+restore common fd65a9512b45628f79444fb87f53cb1df1ac9933 9868c4c4250c87789c6b38fbf8495ccf59270a9a \
     "${COMMON_REPO:-https://github.com/zakura-core/common.git}"
-restore zakura d016927df0f9aa89cacf49101434464cbb2d3784 85c63455e23ec5aae055348d6555b834e8350027 \
+restore zakura d016927df0f9aa89cacf49101434464cbb2d3784 585e2776c76559baf0d988157b0d3a59067f9fa5 \
     "${ZAKURA_REPO:-https://github.com/zakura-core/zakura.git}"
 if [[ ${1:-} == --prepare-only ]]; then exit 0; fi
 
-cd "$dest/zakura"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$dest/target}"
 export CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0
+cd "$dest/common"
+cargo test --locked -q -p zakura-orchard --features regtest-mlkem --lib regtest_mlkem \
+    2>&1 | tee "$dest/derivations.log"
+grep -q '^test result: ok. 3 passed; 0 failed;' "$dest/derivations.log"
+
+cd "$dest/zakura"
 export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
 cargo test --locked -q -p zakura --features regtest-mlkem --test acceptance -- \
     --exact regtest_ironwood_mlkem768_to_legacy regtest_v7_transactions_across_nu8 \

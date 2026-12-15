@@ -1,8 +1,10 @@
-# Ironwood payments with ML-KEM-768 on Zakura regtest
+# Ironwood payments with ML-KEM-768 and BLAKE2b-256 on Zakura regtest
 
 **Bob received a hybrid-encrypted Ironwood note and spent that same note to Carol’s existing EC-only Ironwood address.** Both payments were mined by a local Zakura node. The experiment changes note encryption and the v7 transaction encoding. It leaves the Ironwood proof circuit and spend authorization unchanged.
 
 [Original run](regtest.log) · [Package rerun](replay.log) · [Protocol and limits](protocol.md) · [Common diff](common.patch) · [Zakura diff](zakura.patch) · [Runner](reproduce.sh)
+
+This version uses personalized BLAKE2b-256 for the public-key hash, hybrid note key and sender recovery key. It retains native Ironwood encryption for legacy payments and uses ML-KEM-768 unchanged. Use a fresh chain. Hybrid notes from the [previous HKDF version](https://github.com/valargroup/zakura/tree/3cd604916d2f6290753cd436c2b33c795f77f6ea) require that version to decrypt. The SHA-256 checksums in this package verify files only.
 
 ## What happened on the chain
 
@@ -25,18 +27,18 @@ Use Git, Bash and the normal Rust and native build dependencies for Zakura. From
 bash reproduce.sh
 ```
 
-The runner checks [file hashes](SHA256SUMS), fetches the two pinned upstream commits, applies the Git bundles in new sibling directories, and checks that reversing each patch recovers the upstream tree. It runs the hybrid payment test and the existing NU8 transaction test with the Cargo lockfile. It prints the working directory and keeps the local log there. Use `bash reproduce.sh --prepare-only` to inspect the code without building it.
+The runner checks [file hashes](SHA256SUMS), fetches the two pinned upstream commits, applies the Git bundles in new sibling directories, and checks that reversing each patch recovers the upstream tree. It checks the Common wallet against independent BLAKE2b vectors, exercises malformed addresses and ciphertext changes, then runs the hybrid payment and existing NU8 transaction tests. Both builds use their committed lockfiles. It prints the working directory and keeps the local log there. Use `bash reproduce.sh --prepare-only` to inspect the code without building it.
 
-Expect two passed tests, four modified deliveries rejected, and the message `Bob's mined nullifier matched`. Each run uses fresh keys and disposable regtest funds. Transaction IDs and action positions can change. The original [log](regtest.log) is a selected transcript from an Apple Silicon Mac with Rust 1.98.1. Its 24.76 seconds cover both tests and exclude compilation.
+Expect three wallet tests and two acceptance tests to pass, four modified deliveries to be rejected, and the message `Bob's mined nullifier matched`. Each run uses fresh keys and disposable regtest funds. Transaction IDs and action positions can change.
 
-The [package rerun](replay.log) reconstructed the commits from GitHub base revisions and the two bundles. Both tests passed in 25.68 seconds using a shared Cargo build cache. Bob’s note landed at action 1 instead of action 0, and the spend matched in both runs.
+The [original run](regtest.log) and [package rerun](replay.log) took 26.50 and 26.87 seconds respectively for the two acceptance tests on an Apple Silicon Mac with Rust 1.98.1. These timings exclude compilation. The rerun restored both repositories from their upstream bases and Git bundles, using a shared build cache. Each log contains selected output.
 
 ## Exact sources
 
 | Repository | Upstream base | Tested commit |
 | --- | --- | --- |
-| Common | [fd65a951](https://github.com/zakura-core/common/commit/fd65a9512b45628f79444fb87f53cb1df1ac9933) | [25bf277f213fcea33034f4e3b5e3222c16f2cfaa](common.bundle) |
-| Zakura | [d016927d](https://github.com/zakura-core/zakura/commit/d016927df0f9aa89cacf49101434464cbb2d3784) | [85c63455e23ec5aae055348d6555b834e8350027](zakura.bundle) |
+| Common | [fd65a951](https://github.com/zakura-core/common/commit/fd65a9512b45628f79444fb87f53cb1df1ac9933) | [9868c4c4250c87789c6b38fbf8495ccf59270a9a](common.bundle) |
+| Zakura | [d016927d](https://github.com/zakura-core/zakura/commit/d016927df0f9aa89cacf49101434464cbb2d3784) | [585e2776c76559baf0d988157b0d3a59067f9fa5](zakura.bundle) |
 
 Start review in `zakura/crates/zakurad/tests/common/zip248/mlkem.rs` for the two payments and `common/crates/orchard/src/regtest_mlkem.rs` for encryption and recovery. The checksums help detect file changes. Use a trusted Git revision of this package to establish provenance.
 

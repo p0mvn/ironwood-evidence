@@ -1,42 +1,8 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 167bd0436c..4ae4b9acdf 100644
+index 167bd0436c..e089839925 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
-@@ -133,7 +133,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "0271a2fe2a6f05231419e878b5f50152a5a6dbcc60c18855d924892ecc85a33a"
- dependencies = [
-  "bs58",
-- "hmac",
-+ "hmac 0.13.0",
-  "ripemd 0.2.0",
-  "secp256k1",
-  "sha2 0.11.2",
-@@ -1121,6 +1121,24 @@ dependencies = [
-  "serde",
- ]
- 
-+[[package]]
-+name = "hkdf"
-+version = "0.12.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
-+dependencies = [
-+ "hmac 0.12.1",
-+]
-+
-+[[package]]
-+name = "hmac"
-+version = "0.12.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
-+dependencies = [
-+ "digest 0.10.7",
-+]
-+
- [[package]]
- name = "hmac"
- version = "0.13.0"
-@@ -3168,8 +3186,6 @@ dependencies = [
+@@ -3168,8 +3168,6 @@ dependencies = [
  [[package]]
  name = "zakura-address"
  version = "7.0.0"
@@ -45,7 +11,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "bech32",
   "blake2b_simd",
-@@ -3187,8 +3203,6 @@ checksum = "d0b594b1c3d24f05db38b45b8631aab1837e20f0eb186e8f6a71f1bdfd1cb131"
+@@ -3187,8 +3185,6 @@ checksum = "d0b594b1c3d24f05db38b45b8631aab1837e20f0eb186e8f6a71f1bdfd1cb131"
  [[package]]
  name = "zakura-bellman"
  version = "7.0.0"
@@ -54,7 +20,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2s_simd",
   "ff",
-@@ -3202,8 +3216,6 @@ dependencies = [
+@@ -3202,8 +3198,6 @@ dependencies = [
  [[package]]
  name = "zakura-bento"
  version = "0.1.0"
@@ -63,7 +29,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "zakura-bento-core",
   "zakura-bento-macros",
-@@ -3212,14 +3224,10 @@ dependencies = [
+@@ -3212,14 +3206,10 @@ dependencies = [
  [[package]]
  name = "zakura-bento-core"
  version = "0.1.0"
@@ -78,7 +44,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "proc-macro-crate",
   "proc-macro2",
-@@ -3231,8 +3239,6 @@ dependencies = [
+@@ -3231,8 +3221,6 @@ dependencies = [
  [[package]]
  name = "zakura-bls12-381"
  version = "7.0.0"
@@ -87,7 +53,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "ff",
   "group",
-@@ -3350,8 +3356,6 @@ dependencies = [
+@@ -3350,8 +3338,6 @@ dependencies = [
  [[package]]
  name = "zakura-equihash"
  version = "7.0.0"
@@ -96,7 +62,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2b_simd",
   "corez",
-@@ -3361,8 +3365,6 @@ dependencies = [
+@@ -3361,8 +3347,6 @@ dependencies = [
  [[package]]
  name = "zakura-halo2-gadgets"
  version = "7.0.0"
@@ -105,7 +71,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "arrayvec",
   "ff",
-@@ -3376,8 +3378,6 @@ dependencies = [
+@@ -3376,8 +3360,6 @@ dependencies = [
  [[package]]
  name = "zakura-halo2-poseidon"
  version = "7.0.0"
@@ -114,7 +80,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "ff",
   "group",
-@@ -3387,8 +3387,6 @@ dependencies = [
+@@ -3387,8 +3369,6 @@ dependencies = [
  [[package]]
  name = "zakura-halo2-proofs"
  version = "7.0.0"
@@ -123,7 +89,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2b_simd",
   "ff",
-@@ -3430,8 +3428,6 @@ dependencies = [
+@@ -3430,8 +3410,6 @@ dependencies = [
  [[package]]
  name = "zakura-jubjub"
  version = "7.0.0"
@@ -132,7 +98,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "ff",
   "group",
-@@ -3554,8 +3550,6 @@ dependencies = [
+@@ -3554,8 +3532,6 @@ dependencies = [
  [[package]]
  name = "zakura-note-encryption"
  version = "7.0.0"
@@ -141,7 +107,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "chacha20",
   "chacha20poly1305",
-@@ -3567,19 +3561,21 @@ dependencies = [
+@@ -3567,14 +3543,14 @@ dependencies = [
  [[package]]
  name = "zakura-orchard"
  version = "7.0.0"
@@ -153,19 +119,12 @@ index 167bd0436c..4ae4b9acdf 100644
   "corez",
   "getset",
   "hex",
-+ "hkdf",
   "incrementalmerkletree",
 + "libcrux-ml-kem",
   "maybe-rayon",
   "nonempty",
   "once_cell",
-  "rand 0.10.2",
-  "serde",
-+ "sha2 0.10.9",
-  "subtle",
-  "tracing",
-  "zakura-note-encryption",
-@@ -3593,8 +3589,6 @@ dependencies = [
+@@ -3593,8 +3569,6 @@ dependencies = [
  [[package]]
  name = "zakura-orchard-legacy"
  version = "7.0.0"
@@ -174,7 +133,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "ff",
   "group",
-@@ -3609,8 +3603,6 @@ dependencies = [
+@@ -3609,8 +3583,6 @@ dependencies = [
  [[package]]
  name = "zakura-pairing"
  version = "7.0.0"
@@ -183,7 +142,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "group",
  ]
-@@ -3618,8 +3610,6 @@ dependencies = [
+@@ -3618,8 +3590,6 @@ dependencies = [
  [[package]]
  name = "zakura-pasta-curves"
  version = "7.0.0"
@@ -192,7 +151,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2b_simd",
   "cc",
-@@ -3635,8 +3625,6 @@ dependencies = [
+@@ -3635,8 +3605,6 @@ dependencies = [
  [[package]]
  name = "zakura-primitives"
  version = "7.0.0"
@@ -201,7 +160,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2b_simd",
   "corez",
-@@ -3661,8 +3649,6 @@ dependencies = [
+@@ -3661,8 +3629,6 @@ dependencies = [
  [[package]]
  name = "zakura-protocol"
  version = "7.0.0"
@@ -210,7 +169,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "corez",
   "hex",
-@@ -3703,8 +3689,6 @@ dependencies = [
+@@ -3703,8 +3669,6 @@ dependencies = [
  [[package]]
  name = "zakura-reddsa"
  version = "7.0.0"
@@ -219,7 +178,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2b_simd",
   "group",
-@@ -3720,8 +3704,6 @@ dependencies = [
+@@ -3720,8 +3684,6 @@ dependencies = [
  [[package]]
  name = "zakura-redjubjub"
  version = "7.0.0"
@@ -228,7 +187,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "rand_core 0.10.1",
   "serde",
-@@ -3818,8 +3800,6 @@ dependencies = [
+@@ -3818,8 +3780,6 @@ dependencies = [
  [[package]]
  name = "zakura-sapling-crypto"
  version = "7.0.0"
@@ -237,7 +196,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2b_simd",
   "blake2s_simd",
-@@ -3875,8 +3855,6 @@ dependencies = [
+@@ -3875,8 +3835,6 @@ dependencies = [
  [[package]]
  name = "zakura-sensei"
  version = "0.2.0-rc.1"
@@ -246,7 +205,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "blake2b_simd",
   "once_cell",
-@@ -3893,8 +3871,6 @@ dependencies = [
+@@ -3893,8 +3851,6 @@ dependencies = [
  [[package]]
  name = "zakura-sensei-artifacts"
  version = "0.3.0-rc.1"
@@ -255,7 +214,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "zakura-bento",
   "zakura-sensei-shared",
-@@ -3904,8 +3880,6 @@ dependencies = [
+@@ -3904,8 +3860,6 @@ dependencies = [
  [[package]]
  name = "zakura-sensei-macros"
  version = "0.1.2-rc.1"
@@ -264,7 +223,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "proc-macro2",
   "quote",
-@@ -3916,8 +3890,6 @@ dependencies = [
+@@ -3916,8 +3870,6 @@ dependencies = [
  [[package]]
  name = "zakura-sensei-shared"
  version = "0.3.0-rc.1"
@@ -273,7 +232,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "zakura-bento",
   "zakura-udon",
-@@ -3953,8 +3925,6 @@ dependencies = [
+@@ -3953,8 +3905,6 @@ dependencies = [
  [[package]]
  name = "zakura-sinsemilla"
  version = "7.0.0"
@@ -282,7 +241,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "group",
   "once_cell",
-@@ -4044,8 +4014,6 @@ dependencies = [
+@@ -4044,8 +3994,6 @@ dependencies = [
  [[package]]
  name = "zakura-transparent"
  version = "7.0.0"
@@ -291,7 +250,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "bip32",
   "blake2b_simd",
-@@ -4069,8 +4037,6 @@ dependencies = [
+@@ -4069,8 +4017,6 @@ dependencies = [
  [[package]]
  name = "zakura-udon"
  version = "0.4.0-rc.1"
@@ -300,7 +259,7 @@ index 167bd0436c..4ae4b9acdf 100644
  dependencies = [
   "cc",
   "zakura-bento",
-@@ -4104,8 +4070,6 @@ dependencies = [
+@@ -4104,8 +4050,6 @@ dependencies = [
  [[package]]
  name = "zakura-zcash-script"
  version = "0.0.4"
@@ -1187,13 +1146,13 @@ index 0000000000..a52656ae43
 +This private regtest experiment is disabled in standard node builds.
 diff --git a/docs/ironwood-mlkem-regtest.md b/docs/ironwood-mlkem-regtest.md
 new file mode 100644
-index 0000000000..6ebd22b399
+index 0000000000..1ecc92e39f
 --- /dev/null
 +++ b/docs/ironwood-mlkem-regtest.md
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,40 @@
 +# Ironwood ML-KEM-768 regtest
 +
-+Use two sibling local checkouts named `zakura` and `common`. This branch patches the Common dependencies in Cargo.toml to the sibling directory. Use Common commit `25bf277f213fcea33034f4e3b5e3222c16f2cfaa` (based on the sources published as Common 7.0.0). The branch is a local experiment. Keep its incompatible transaction format on a disposable regtest chain.
++Use two sibling local checkouts named `zakura` and `common`. This branch patches the Common dependencies in Cargo.toml to the sibling directory. Use Common commit `9868c4c4250c87789c6b38fbf8495ccf59270a9a` (based on the sources published as Common 7.0.0). The branch is a local experiment. Keep its incompatible transaction format on a disposable regtest chain.
 +
 +## Run the payment test
 +
@@ -1214,6 +1173,20 @@ index 0000000000..6ebd22b399
 +
 +The opt-in v7 Ironwood effecting payload sets bit 7 of the wire flag byte and appends one 1,088-byte opaque field per action after that byte, in action order. Both implementations hash the extended wire flag and the concatenated fields after the three existing action digests. The proof and the circuit use the original flags. The decoder enforces the full length. Consensus rejects this extension outside non-coinbase regtest payments. Normal v7 payments remain valid. Each extended bundle includes the same number of fields as actions, including padding. The node treats these bytes as opaque.
 +
-+The raw hybrid receiver contains a 43-byte native address and a validated 1,184-byte ML-KEM-768 public key. The sender combines the native EC-derived note key and the 32-byte KEM secret using HKDF-SHA256. The derivation binds the suite, hash of the KEM key, ephemeral public key, note commitment and KEM ciphertext. The hybrid outgoing field encrypts the diversified EC public key and the final note key for the sender. Legacy and padding outputs use disposable encapsulations. Legacy payments retain EC-only confidentiality.
++The raw hybrid receiver contains a 43-byte native address and a validated 1,184-byte ML-KEM-768 public key. Legacy and padding outputs use disposable encapsulations. Legacy payments retain EC-only confidentiality. The hybrid outgoing field encrypts the diversified EC public key and the final note key for the sender.
++
++## BLAKE2b-256 derivation, experiment 2
++
++Each row uses unkeyed BLAKE2b with a 32-byte digest and the indicated 16 ASCII bytes in its personalization parameter. Concatenate the fields in order without separators. The suite is the ten ASCII bytes `ML-KEM-768`. The ciphertext is the entire 1,088-byte ML-KEM ciphertext.
++
++| Purpose | Personalization | Input in order |
++| --- | --- | --- |
++| Public-key hash | `Zcash_IW_KemPub2` | ML-KEM public key (1,184 bytes) |
++| Recipient note key | `Zcash_IW_Hybrid2` | Native EC note key, ML-KEM shared secret, suite, public-key hash, ephemeral public key, note commitment, ciphertext |
++| Sender recovery key | `Zcash_IW_OutKey2` | Native outgoing cipher key, suite, ciphertext |
++
++All remaining inputs are 32 bytes each. Native Ironwood derives its EC and outgoing keys as usual. ML-KEM-768 is unchanged. The fixed widths make the concatenation unambiguous. Distinct personalization strings separate the three uses. For an honest sender and an authenticated receiver, the design aims to keep the note key hidden if one input secret remains unpredictable. This assumes an uncompromised sender recovery key. These are experimental design goals and require independent cryptographic review.
++
++The previous HKDF experiment and this one use the same wire layout but derive incompatible hybrid keys. Use a fresh regtest chain. The wallet never retries a failed hybrid decryption with the previous derivation.
 +
 +The test uses synthetic funds and full-block scanning with Common wallet code. It does not implement wallet persistence, seed recovery, a Unified Address type, lightwalletd, PCZT signing or hardware wallet support. Sender recovery alone cannot prove recipient decryptability. A production design needs cryptographic review, a downgrade-resistant address format, key derivation, a network upgrade and a bandwidth assessment.

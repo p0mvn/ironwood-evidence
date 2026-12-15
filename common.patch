@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index c200d6b7..5930382d 100644
+index c200d6b7..c97332bf 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -182,6 +182,25 @@ dependencies = [
@@ -192,23 +192,7 @@ index c200d6b7..5930382d 100644
  [[package]]
  name = "heapless"
  version = "0.7.17"
-@@ -1315,6 +1456,15 @@ version = "0.3.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7ebdb29d2ea9ed0083cd8cece49bbd968021bd99b0849edb4a9a7ee0fdf6a4e0"
- 
-+[[package]]
-+name = "hkdf"
-+version = "0.12.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
-+dependencies = [
-+ "hmac 0.12.1",
-+]
-+
- [[package]]
- name = "hmac"
- version = "0.12.1"
-@@ -1554,6 +1704,71 @@ version = "0.2.189"
+@@ -1554,6 +1695,71 @@ version = "0.2.189"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
  
@@ -280,7 +264,7 @@ index c200d6b7..5930382d 100644
  [[package]]
  name = "libloading"
  version = "0.8.9"
-@@ -1803,6 +2018,12 @@ version = "1.0.15"
+@@ -1803,6 +2009,12 @@ version = "1.0.15"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
  
@@ -293,7 +277,7 @@ index c200d6b7..5930382d 100644
  [[package]]
  name = "pathfinder_geometry"
  version = "0.5.1"
-@@ -1964,6 +2185,16 @@ dependencies = [
+@@ -1964,6 +2176,16 @@ dependencies = [
   "zerocopy",
  ]
  
@@ -310,7 +294,7 @@ index c200d6b7..5930382d 100644
  [[package]]
  name = "proc-macro-crate"
  version = "3.5.0"
-@@ -1973,6 +2204,28 @@ dependencies = [
+@@ -1973,6 +2195,28 @@ dependencies = [
   "toml_edit",
  ]
  
@@ -339,7 +323,7 @@ index c200d6b7..5930382d 100644
  [[package]]
  name = "proc-macro2"
  version = "1.0.107"
-@@ -2293,6 +2546,12 @@ version = "0.1.28"
+@@ -2293,6 +2537,12 @@ version = "0.1.28"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb"
  
@@ -352,7 +336,7 @@ index c200d6b7..5930382d 100644
  [[package]]
  name = "rustc_version"
  version = "0.4.1"
-@@ -2851,6 +3110,7 @@ version = "1.24.0"
+@@ -2851,6 +3101,7 @@ version = "1.24.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "bf3923a6f5c4c6382e0b653c4117f48d631ea17f38ed86e2a828e6f7412f5239"
  dependencies = [
@@ -360,7 +344,7 @@ index c200d6b7..5930382d 100644
   "js-sys",
   "wasm-bindgen",
  ]
-@@ -3450,12 +3710,15 @@ version = "7.0.0"
+@@ -3450,12 +3701,14 @@ version = "7.0.0"
  dependencies = [
   "aes",
   "blake2b_simd",
@@ -370,40 +354,29 @@ index c200d6b7..5930382d 100644
   "fpe",
   "getset",
   "hex",
-+ "hkdf",
   "incrementalmerkletree",
 + "libcrux-ml-kem",
   "maybe-rayon",
   "nonempty",
   "once_cell",
-@@ -3466,6 +3729,7 @@ dependencies = [
-  "rand_chacha 0.10.0",
-  "rayon",
-  "serde",
-+ "sha2 0.10.9",
-  "shardtree",
-  "subtle",
-  "tracing",
 diff --git a/crates/orchard/Cargo.toml b/crates/orchard/Cargo.toml
-index 9c443c4c..c5461518 100644
+index 9c443c4c..d19d5748 100644
 --- a/crates/orchard/Cargo.toml
 +++ b/crates/orchard/Cargo.toml
-@@ -21,6 +21,10 @@ name = "orchard"
+@@ -21,6 +21,8 @@ name = "orchard"
  bench = false
  
  [dependencies]
 +libcrux-ml-kem = { version = "=0.0.12", default-features = false, features = ["mlkem768"], optional = true }
-+hkdf = { version = "0.12", default-features = false, optional = true }
-+sha2 = { version = "0.10", default-features = false, optional = true }
 +chacha20poly1305 = { workspace = true, features = ["alloc"], optional = true }
  sensei = { workspace = true, optional = true }
  orchard-legacy = { workspace = true, optional = true }
  maybe-rayon = { version = "0.1.0", default-features = false, optional = true }
-@@ -66,6 +70,7 @@ zcash_note_encryption = { workspace = true, features = ["alloc", "pre-zip-212"]
+@@ -66,6 +68,7 @@ zcash_note_encryption = { workspace = true, features = ["alloc", "pre-zip-212"]
  pprof = { version = "0.15", features = ["criterion", "flamegraph"] }
  
  [features]
-+regtest-mlkem = ["wallet", "dep:libcrux-ml-kem", "dep:hkdf", "dep:sha2", "dep:chacha20poly1305", "rand/thread_rng", "zeroize/alloc"]
++regtest-mlkem = ["wallet", "dep:libcrux-ml-kem", "dep:chacha20poly1305", "rand/thread_rng", "zeroize/alloc"]
  backend-halo2 = ["dep:orchard-legacy"]
  backend-sensei = ["dep:sensei"]
  # Wallet key derivation and spending transaction construction, enabled by default.
@@ -702,10 +675,10 @@ index 770540a4..1bc29242 100644
  #[cfg_attr(feature = "backend-halo2", path = "backend/halo2/spec.rs")]
 diff --git a/crates/orchard/src/regtest_mlkem.rs b/crates/orchard/src/regtest_mlkem.rs
 new file mode 100644
-index 00000000..2157376c
+index 00000000..6bc8f330
 --- /dev/null
 +++ b/crates/orchard/src/regtest_mlkem.rs
-@@ -0,0 +1,282 @@
+@@ -0,0 +1,318 @@
 +//! Experimental Ironwood v7 delivery on regtest only. This combination and
 +//! receiver encoding are not a protocol standard. No production key storage.
 +use crate::{
@@ -716,15 +689,14 @@ index 00000000..2157376c
 +    value::ValueCommitment,
 +};
 +use alloc::{boxed::Box, vec::Vec};
++use blake2b_simd::Params;
 +use chacha20poly1305::{ChaCha20Poly1305, KeyInit, Nonce, aead::Aead};
-+use hkdf::Hkdf;
 +use libcrux_ml_kem::{ENCAPS_SEED_SIZE, KEY_GENERATION_SEED_SIZE, mlkem768 as kem};
-+use sha2::{Digest, Sha256};
 +use zcash_note_encryption::{Domain, EphemeralKeyBytes, NotePlaintextBytes, OutPlaintextBytes};
 +use zeroize::{Zeroize, Zeroizing};
 +
 +const CT: usize = 1088;
-+const SUITE: &str = "ML-KEM-768";
++const SUITE: &[u8] = b"ML-KEM-768";
 +type Secret = Zeroizing<[u8; 32]>;
 +type Received = (Note, Address, [u8; 512]);
 +
@@ -779,7 +751,7 @@ index 00000000..2157376c
 +        let key = hybrid_key(
 +            ec.as_bytes(),
 +            &ss,
-+            &Sha256::digest(self.public.as_slice()).into(),
++            self.public.as_slice(),
 +            &epk,
 +            &action.cmx().to_bytes(),
 +            ct,
@@ -834,14 +806,7 @@ index 00000000..2157376c
 +        let esk = D::derive_esk(note).expect("Ironwood derives esk from the note");
 +        let ec = D::kdf(D::ka_agree_enc(&esk, &D::get_pk_d(note)), &epk);
 +        let cmx = D::cmstar(note).to_bytes();
-+        let key = hybrid_key(
-+            ec.as_bytes(),
-+            &ss,
-+            &Sha256::digest(ek).into(),
-+            &epk,
-+            &cmx,
-+            ct,
-+        );
++        let key = hybrid_key(ec.as_bytes(), &ss, ek, &epk, &cmx, ct);
 +        let out_key = outgoing_key(ovk, cv, &cmx, &epk, ct);
 +        // Keep the outgoing field at 80 bytes. The OVK holder can recover the
 +        // note key without learning the recipient's ML-KEM private key.
@@ -895,30 +860,38 @@ index 00000000..2157376c
 +    validate(action, note, addr, domain.extract_memo(&plain))
 +}
 +
-+fn expand(label: &[u8], ikm: &[u8], context: &[&[u8]]) -> Secret {
-+    let mut key = Zeroizing::new([0; 32]);
-+    Hkdf::<Sha256>::new(Some(label), ikm)
-+        .expand_multi_info(context, &mut *key)
-+        .expect("32-byte HKDF output");
-+    key
++// Each caller supplies a distinct 16-byte personalization and fixed-width fields.
++// Request a 32-byte BLAKE2b digest directly instead of truncating a 64-byte digest.
++fn hash(personal: &[u8; 16], fields: &[&[u8]]) -> Secret {
++    let mut state = Params::new().hash_length(32).personal(personal).to_state();
++    for field in fields {
++        state.update(field);
++    }
++    let mut digest = Zeroizing::new([0; 32]);
++    digest.copy_from_slice(state.finalize().as_bytes());
++    digest
++}
++
++fn public_key_hash(ek: &[u8; 1184]) -> Secret {
++    hash(b"Zcash_IW_KemPub2", &[ek])
 +}
 +
 +fn hybrid_key(
 +    ec: &[u8],
 +    ss: &Secret,
-+    ek_hash: &[u8; 32],
++    ek: &[u8; 1184],
 +    epk: &EphemeralKeyBytes,
 +    cmx: &[u8; 32],
 +    ct: &[u8; CT],
 +) -> Secret {
-+    let mut ikm = Zeroizing::new([0; 64]);
-+    ikm[..32].copy_from_slice(ec);
-+    ikm[32..].copy_from_slice(&**ss);
-+    expand(
-+        b"IW-PoC-v1/note",
-+        &*ikm,
-+        &[SUITE.as_bytes(), ek_hash, &epk.0, cmx, ct],
++    hash(
++        b"Zcash_IW_Hybrid2",
++        &[ec, &**ss, SUITE, &*public_key_hash(ek), &epk.0, cmx, ct],
 +    )
++}
++
++fn recovery_key(ock: &[u8; 32], ct: &[u8; CT]) -> Secret {
++    hash(b"Zcash_IW_OutKey2", &[ock, SUITE, ct])
 +}
 +
 +fn outgoing_key(
@@ -929,7 +902,7 @@ index 00000000..2157376c
 +    ct: &[u8; CT],
 +) -> Secret {
 +    let ock = D::derive_ock(ovk, cv, cmx, epk);
-+    expand(b"IW-PoC-v1/out", &ock.0, &[SUITE.as_bytes(), ct])
++    recovery_key(&ock.0, ct)
 +}
 +
 +// Like native note encryption, every key encrypts one message with nonce zero.
@@ -970,22 +943,58 @@ index 00000000..2157376c
 +    }
 +
 +    #[test]
-+    fn hybrid_combiner_matches_independent_hmac_sha256_vector() {
-+        // Synthetic incrementing inputs. The expected value was generated with
-+        // Python hmac.digest using RFC 5869's single-block expansion.
++    fn hybrid_derivations_match_independent_blake2b_vectors() {
++        // Python hashlib.blake2b with digest_size=32 and each 16-byte person value.
 +        let seq = |start: u8| core::array::from_fn::<_, 32, _>(|i| start + i as u8);
++        let ek = [17; 1184];
++        let ct = [42; CT];
++        assert_eq!(
++            hex::encode(*public_key_hash(&ek)),
++            "2d303a4e5e115fb779b3d0a7ee31861b0304e034743fca8fa49c9f0fd5a91ef1"
++        );
 +        let key = hybrid_key(
 +            &seq(0),
 +            &Zeroizing::new(seq(32)),
-+            &seq(64),
++            &ek,
 +            &EphemeralKeyBytes(seq(96)),
 +            &seq(128),
-+            &[42; CT],
++            &ct,
 +        );
 +        assert_eq!(
 +            hex::encode(*key),
-+            "6122dee1afcecc44366f9fe191e2674fc8f16a0749cdb734c8ad6438c5a3d85a"
++            "ca24ac45d73c9acd45a4bdde9b46a33df6a32d19d3f6d707539f45ad11e13af7"
 +        );
++        assert_eq!(
++            hex::encode(*recovery_key(&seq(0), &ct)),
++            "c0408c3b29f2d4b3faab3cec98b7f42cefe46dac631ffb4996351f58eae0d636"
++        );
++    }
++
++    #[test]
++    fn changing_the_last_ciphertext_byte_invalidates_both_openings() {
++        let derive = |ct: &[u8; CT]| {
++            let ec = [1; 32];
++            (
++                hybrid_key(
++                    &ec,
++                    &Zeroizing::new([2; 32]),
++                    &[3; 1184],
++                    &EphemeralKeyBytes([4; 32]),
++                    &[5; 32],
++                    ct,
++                ),
++                recovery_key(&ec, ct),
++            )
++        };
++        let mut ct = [0; CT];
++        let (note, recovery) = derive(&ct);
++        ct[CT - 1] ^= 1;
++        let (other_note, other_recovery) = derive(&ct);
++        for (key, wrong) in [(note, other_note), (recovery, other_recovery)] {
++            let encrypted: [u8; 17] = seal(&key, &[7]);
++            assert!(open(&*key, &encrypted).is_some());
++            assert!(open(&*wrong, &encrypted).is_none());
++        }
 +    }
 +}
 diff --git a/crates/zcash_primitives/Cargo.toml b/crates/zcash_primitives/Cargo.toml
