@@ -1,30 +1,32 @@
-bash reproduce.sh
-Selected output from reconstructed BLAKE2b-256 checkouts with a shared Cargo build cache and offline Cargo dependency resolution.
-Verified common 9868c4c4250c87789c6b38fbf8495ccf59270a9a
-Verified zakura 585e2776c76559baf0d988157b0d3a59067f9fa5
-running 3 tests
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 160 filtered out; finished in 0.01s
-running 2 tests
+Selected output from the extracted ZIP using its pinned Git bundles and a separate Cargo build cache.
+73b36bb7ab979ae4b3a1961f8743b83897dda1701e24fc23c7e4a75bb13d619f  ../ironwood-lattice-hint.zip
+Verified common 18944a2c9c9f987fdc6b0c085ee2e0920552f35a
+Verified zakura 0a14141b3954eafc3c8dcade3d5e22c408d97475
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 160 filtered out; finished in 4.59s
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
-regtest height=102 txid=e0bdfed80fc6c1a42546e2fd0a43441dc4d9df8ab2c97125c68cb3d378f12e7d wire_bytes=11538 actions=2 opaque_bytes=2176
-Bob decrypted 206235000 zatoshis at action 0. EC alone and wrong keys failed.
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
-regtest height=103 txid=6769372f3e891d90d09461fcafa89c5a9608abcb61c39dc3d77422d387f58126 wire_bytes=11364 actions=2 opaque_bytes=2176
-Bob's mined nullifier matched. Carol recovered 206225000 zatoshis with native Ironwood.
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest height=102 txid=84c3ee3e9ff3e507c15187e33092a82c957a22a4e1af97a58e980976e3cf0967 wire_bytes=11626 actions=2 opaque_bytes=2264
+Bob recovered two diversified notes totaling 206235000 zatoshis from the restored seed and EC viewing key.
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest height=103 txid=e07038fb2615227c9bd9786b942c90bbbe29b7808963d90146fd65d1d1841bab wire_bytes=11452 actions=2 opaque_bytes=2264
+Both mined nullifiers matched. Carol recovered 206225000 zatoshis with native Ironwood.
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
-regtest height=102 txid=e0bdfed80fc6c1a42546e2fd0a43441dc4d9df8ab2c97125c68cb3d378f12e7d wire_bytes=11538 actions=2 opaque_bytes=2176
-regtest height=103 txid=6769372f3e891d90d09461fcafa89c5a9608abcb61c39dc3d77422d387f58126 wire_bytes=11364 actions=2 opaque_bytes=2176
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
+regtest height=102 txid=84c3ee3e9ff3e507c15187e33092a82c957a22a4e1af97a58e980976e3cf0967 wire_bytes=11626 actions=2 opaque_bytes=2264
+regtest height=103 txid=e07038fb2615227c9bd9786b942c90bbbe29b7808963d90146fd65d1d1841bab wire_bytes=11452 actions=2 opaque_bytes=2264
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 94 filtered out; finished in 26.87s
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 94 filtered out; finished in 25.34s

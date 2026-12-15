@@ -1,31 +1,45 @@
-Common 9868c4c4250c87789c6b38fbf8495ccf59270a9a
-Zakura 585e2776c76559baf0d988157b0d3a59067f9fa5
-Selected output for the BLAKE2b-256 experiment
-cargo test --offline --locked -q -p zakura-orchard --features regtest-mlkem --lib regtest_mlkem -- --nocapture
-running 3 tests
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 160 filtered out; finished in 0.01s
-cargo test --locked --offline -q -p zakura --features regtest-mlkem --test acceptance -- --exact regtest_ironwood_mlkem768_to_legacy regtest_v7_transactions_across_nu8 --test-threads=1 --nocapture
+Common 18944a2c9c9f987fdc6b0c085ee2e0920552f35a
+Zakura 0a14141b3954eafc3c8dcade3d5e22c408d97475
+Selected local test output, with no secret material.
+Wallet and lattice tests
+test regtest_mlkem::tests::hybrid_derivations_match_independent_blake2b_vectors ... ok
+test regtest_mlkem::tests::changing_the_last_ciphertext_byte_invalidates_both_openings ... ok
+test regtest_mlkem::tests::hybrid_receiver_rejects_truncation_and_noncanonical_coefficients ... ok
+test regtest_mlkem::lattice::tests::nist_encapsulations_keep_the_standard_prefix_and_recover_diversifiers ... ok
+test regtest_mlkem::lattice::tests::matrix_and_ephemeral_products_match_libcrux ... ok
+test regtest_mlkem::scan_tests::restore_many_diversifiers_without_an_address_table ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 160 filtered out; finished in 2.96s
+Wallet network and downgrade checks
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 207 filtered out; finished in 0.01s
+Zakura parsing and consensus guard tests
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 663 filtered out; finished in 0.02s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 493 filtered out; finished in 0.27s
+Regtest on the committed sources
 running 2 tests
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
-regtest height=102 txid=8723af34b41c5a52c9beab1bbd7705e24ca8b90d100a9270888d0775e2ad8424 wire_bytes=11538 actions=2 opaque_bytes=2176
-Bob decrypted 206235000 zatoshis at action 1. EC alone and wrong keys failed.
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
-regtest modified delivery rejected: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
-regtest height=103 txid=f81add941dabc5ff8013e9a9c901ac85bbe047aeb2a87bb1e88d5e2de233e6f5 wire_bytes=11364 actions=2 opaque_bytes=2176
-Bob's mined nullifier matched. Carol recovered 206225000 zatoshis with native Ironwood.
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: could not verify a transparent script: script verification failed
+regtest height=102 txid=9afa2b8d0ab87d2b009a367e769c75f36221cadcf820fdcd8ce04a59203cb9ec wire_bytes=11625 actions=2 opaque_bytes=2264
+Bob recovered two diversified notes totaling 206235000 zatoshis from the restored seed and EC viewing key.
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest modified delivery rejected (KEM): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest modified delivery rejected (hint): failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: Orchard or Ironwood Halo2 proof verification failed
+regtest height=103 txid=344cd5429b5d814fb06bc19898f163ef18ead7b11f7e2f73111f6295861307e8 wire_bytes=11452 actions=2 opaque_bytes=2264
+Both mined nullifiers matched. Carol recovered 206225000 zatoshis with native Ironwood.
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
-regtest height=102 txid=8723af34b41c5a52c9beab1bbd7705e24ca8b90d100a9270888d0775e2ad8424 wire_bytes=11538 actions=2 opaque_bytes=2176
-regtest height=103 txid=f81add941dabc5ff8013e9a9c901ac85bbe047aeb2a87bb1e88d5e2de233e6f5 wire_bytes=11364 actions=2 opaque_bytes=2176
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
+regtest height=102 txid=9afa2b8d0ab87d2b009a367e769c75f36221cadcf820fdcd8ce04a59203cb9ec wire_bytes=11625 actions=2 opaque_bytes=2264
+regtest height=103 txid=344cd5429b5d814fb06bc19898f163ef18ead7b11f7e2f73111f6295861307e8 wire_bytes=11452 actions=2 opaque_bytes=2264
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
 Zcash network: Regtest
 features: default,default_release_binaries,indexer_rpc,prometheus,regtest_mlkem,release_max_level_info,x86_64_asm
-git commit: 585e2776c76559baf0d988157b0d3a59067f9fa5
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 94 filtered out; finished in 26.50s
+git commit: 0a14141b3954eafc3c8dcade3d5e22c408d97475
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 94 filtered out; finished in 27.39s

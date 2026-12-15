@@ -33,9 +33,9 @@ restore() {
     printf 'Verified %s %s\n' "$name" "$head"
 }
 
-restore common fd65a9512b45628f79444fb87f53cb1df1ac9933 9868c4c4250c87789c6b38fbf8495ccf59270a9a \
+restore common fd65a9512b45628f79444fb87f53cb1df1ac9933 18944a2c9c9f987fdc6b0c085ee2e0920552f35a \
     "${COMMON_REPO:-https://github.com/zakura-core/common.git}"
-restore zakura d016927df0f9aa89cacf49101434464cbb2d3784 585e2776c76559baf0d988157b0d3a59067f9fa5 \
+restore zakura d016927df0f9aa89cacf49101434464cbb2d3784 0a14141b3954eafc3c8dcade3d5e22c408d97475 \
     "${ZAKURA_REPO:-https://github.com/zakura-core/zakura.git}"
 if [[ ${1:-} == --prepare-only ]]; then exit 0; fi
 
@@ -44,7 +44,7 @@ export CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0
 cd "$dest/common"
 cargo test --locked -q -p zakura-orchard --features regtest-mlkem --lib regtest_mlkem \
     2>&1 | tee "$dest/derivations.log"
-grep -q '^test result: ok. 3 passed; 0 failed;' "$dest/derivations.log"
+grep -q '^test result: ok. 6 passed; 0 failed;' "$dest/derivations.log"
 
 cd "$dest/zakura"
 export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
@@ -52,6 +52,6 @@ cargo test --locked -q -p zakura --features regtest-mlkem --test acceptance -- \
     --exact regtest_ironwood_mlkem768_to_legacy regtest_v7_transactions_across_nu8 \
     --test-threads=1 --nocapture 2>&1 | tee "$dest/run.log"
 grep -q '^test result: ok. 2 passed; 0 failed;' "$dest/run.log"
-grep -q "^Bob's mined nullifier matched" "$dest/run.log"
-test "$(grep -c '^regtest modified delivery rejected:' "$dest/run.log")" -eq 4
-printf 'Both tests passed. Local log: %s/run.log\n' "$dest"
+grep -q "^Both mined nullifiers matched" "$dest/run.log"
+test "$(grep -c '^regtest modified delivery rejected' "$dest/run.log")" -eq 8
+printf 'Wallet and node tests passed. Local log: %s/run.log\n' "$dest"
